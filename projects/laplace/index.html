@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#d8d7d4">
+  <title>Laplace AI Agent — Case Study · T'NGUYEN</title>
+  <meta name="description" content="Laplace AI Agent — a Telegram assistant that reads documents, cites sources and asks before scheduling reminders. A solo software engineering project at UIT.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Laplace AI Agent — Case Study">
+  <meta property="og:description" content="From a deadline buried in a PDF to a reminder you approve in Telegram. Built with Python, aiogram, FastAPI and SQLite.">
+  <meta property="og:image" content="/assets/pose-cutout.png">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="/css/base.css?v=rethena-1">
+  <link rel="stylesheet" href="/css/project.css?v=260921-motion">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="page-head">
+    <a class="brand" href="/">T<em>’</em>NGUYEN</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#projects" aria-current="true">Work</a>
+      <a href="/about/">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <article class="case">
+
+      <header class="case-head section">
+        <a class="case-back" href="/#projects">← Selected work</a>
+        <p class="case-num" data-reveal>03 / 2026 — Solo academic project</p>
+        <h1 class="case-title" data-reveal>Laplace AI Agent</h1>
+        <p class="case-premise" data-reveal>Send a class notice to Telegram, check the deadline against the original text and approve a reminder in the same chat.</p>
+        <dl class="case-meta" data-reveal>
+          <div><dt>Role</dt><dd>Solo developer · design, implementation and evaluation</dd></div>
+          <div><dt>Course</dt><dd>UIT · SE121 · <span lang="vi">Đồ án 1</span> · Dec 2026</dd></div>
+          <div><dt>Stack</dt><dd>Python · aiogram · FastAPI · SQLAlchemy · SQLite · Docker</dd></div>
+          <div><dt>Interfaces</dt><dd>Telegram bot · web dashboard</dd></div>
+        </dl>
+      </header>
+
+      <section class="case-sec section">
+        <h2 data-reveal>Problem</h2>
+        <p data-reveal>One notice can list three different dates: the report deadline, the printed copy deadline and the presentation. I wanted to ask “When do I submit the PDF?” and see the exact line behind the answer before trusting it with my schedule.</p>
+      </section>
+
+      <section class="case-sec section">
+        <h2 data-reveal>Solution &amp; architecture</h2>
+        <p data-reveal>I separated <strong>reading a source</strong> from <strong>changing a schedule</strong>. The model can propose a reminder, but only the person who requested it can approve the change in Telegram.</p>
+        <ul class="case-points">
+          <li data-reveal><b>Find the source.</b> Laplace tracks page numbers in PDFs, paragraphs in DOCX files and lines in plain text. For web searches, it distinguishes pages it opened from links that only appeared in search results.</li>
+          <li data-reveal><b>Preview the change.</b> The bot shows the reminder text and time. On confirmation, it checks the sender, chat and original message, then saves the decision and reminder together in SQLite. A second tap cannot create a duplicate.</li>
+          <li data-reveal><b>Review the work.</b> The FastAPI dashboard shows the steps behind an answer, including tool calls and source checks. Users can also opt into a 7 a.m. Telegram digest of their day’s events.</li>
+        </ul>
+        <figure class="case-fig" data-reveal>
+          <img src="/assets/projects/laplace-reminder.svg" width="1000" height="520" loading="lazy"
+               alt="A 15-minute reminder requested at 08:00 and approved at 08:03 is still due at 08:15, as shown in the preview.">
+          <figcaption>Reminder timing — confirming three minutes later doesn’t move the deadline.</figcaption>
+        </figure>
+      </section>
+
+      <section class="case-sec section">
+        <h2 data-reveal>My contribution</h2>
+        <p data-reveal>I built the Telegram bot, Python agent and web dashboard, then deployed them on Azure with Docker. I also wrote the evaluation scenarios to check what the agent actually read and saved, rather than grading the wording of its replies alone.</p>
+      </section>
+
+      <section class="case-sec section">
+        <h2 data-reveal>Trade-offs</h2>
+        <ul class="case-list">
+          <li data-reveal><b>Approval adds a tap.</b> It gives users a chance to catch the wrong date. If they decline or let the 15-minute preview expire, the schedule stays unchanged.</li>
+          <li data-reveal><b>Shorter context can lose the answer.</b> In one memory test, keeping only the start and end of a long passage cut out the fact the user needed. The model never saw it.</li>
+        </ul>
+      </section>
+
+      <section class="case-sec section">
+        <h2 data-reveal>Evidence</h2>
+        <p data-reveal>In October 2026, I compared two versions on the same 20 scenarios using the same model and web search service. The later version sent instructions only for relevant tools. It passed <strong>19 of 20 scenarios</strong>, up from 18, and used <strong>34.3% fewer tokens</strong> overall (93,688 vs. 142,602).</p>
+        <p data-reveal>Two web searches accounted for nearly 60% of the savings. The one regression was a failed document read: the agent answered instead of retrying, so it missed the deadline.</p>
+      </section>
+
+      <nav class="case-nav section" aria-label="Case study navigation">
+        <a href="/projects/mowstudio/">Next: MowStudio →</a>
+        <a href="https://github.com/tothanhnguyen/Laplace-Demon--Ai-Agent" target="_blank" rel="noopener">Source ↗</a>
+      </nav>
+
+    </article>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year">2026</span> Thành Nguyên</span>
+    <a href="/#projects">Selected work ↑</a>
+  </footer>
+
+  <script src="/js/effects.js" defer></script>
+</body>
+</html>

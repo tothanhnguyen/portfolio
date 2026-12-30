@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" role="img" aria-labelledby="title desc">
+  <title id="title">Laplace — reminder approval timeline</title>
+  <desc id="desc">A reminder requested at 08:00 is due at 08:15, even when the user confirms at 08:03.</desc>
+  <style>
+    text { font: 38px Georgia, 'Times New Roman', serif; fill: #101010; }
+    .time { font-size: 54px; text-anchor: end; }
+    .note { font-size: 32px; fill: #3a3a3a; }
+    .accent { fill: #a33122; }
+  </style>
+  <rect width="1000" height="520" fill="#e6e5e1"/>
+  <path d="M255 100V260" stroke="#101010" stroke-width="3" stroke-dasharray="8 8"/>
+  <path d="M255 260V420" stroke="#a33122" stroke-width="3"/>
+  <circle cx="255" cy="100" r="12" fill="#e6e5e1" stroke="#101010" stroke-width="3"/>
+  <circle cx="255" cy="260" r="13" fill="#a33122"/>
+  <circle cx="255" cy="420" r="13" fill="#a33122"/>
+  <text x="200" y="118" class="time">08:00</text>
+  <text x="308" y="91">“Remind me in 15 minutes.”</text>
+  <text x="308" y="136" class="note">Telegram shows a preview for 08:15.</text>
+  <text x="200" y="278" class="time accent">08:03</text>
+  <text x="308" y="251" class="accent">User confirms</text>
+  <text x="308" y="296" class="note">SQLite saves the time in the preview.</text>
+  <text x="200" y="438" class="time">08:15</text>
+  <text x="308" y="411">Reminder due</text>
+  <text x="308" y="456" class="note">The scheduler sends it via Telegram.</text>
+</svg>

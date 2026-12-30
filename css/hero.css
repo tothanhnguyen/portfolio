@@ -1,276 +1,54 @@
-/* ============ hero layout ============ */
+@font-face {
+  font-family: Montserrat;
+  src: url('/assets/fonts/montserrat-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
 .hero {
-  position: relative;
-  isolation: isolate;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(1.2rem, 3vw, 2.5rem) clamp(1.2rem, 4vw, 3.5rem);
-  overflow: hidden;
+  min-height: min(100svh, 1100px);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding-inline: var(--gutter);
 }
-
-.hero-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  position: relative;
-  z-index: 6;
-}
-
-/* right column: signature on top, nav below it — clear of the portrait */
-.hero-aside {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: .7rem;
-}
-.hero-aside .hero-nav { margin-top: .3rem; }
-/* nav lives under the signature in the free right area, away from the
-   portrait's head — no halos or shadows to fix misplacement */
-
-.uit-block { display: flex; gap: .8rem; align-items: center; animation: fade-down 1s .2s both; }
-.uit-orbit { width: clamp(44px, 4.5vw, 62px); height: auto; transition: transform .35s cubic-bezier(.22,1,.36,1); }
-.uit-block a:hover .uit-orbit { transform: rotate(-8deg) scale(1.06); }
-.uit-text { display: flex; flex-direction: column; line-height: 1.35; }
-.uit-text strong { font-size: clamp(1.2rem, 1.8vw, 1.7rem); letter-spacing: .06em; }
-.uit-text span { font-size: clamp(.65rem, .85vw, .8rem); color: var(--ink-soft); }
-
-.sig-block { text-align: right; display: flex; flex-direction: column; animation: fade-down 1s .35s both; }
-.sig { font-family: var(--script); color: var(--red); font-size: clamp(1.6rem, 2.8vw, 2.6rem); line-height: 1; }
-.dob { font-size: clamp(.7rem, 1vw, .95rem); letter-spacing: .18em; margin-top: .3rem; }
-
-/* ============ center stage ============ */
+.hero .page-head { padding-inline: 0; }
 .stage {
-  position: relative;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  min-height: 52vh;
+  --portrait: url('/assets/portrait.webp');
+  --height: min(116%, 63vw, 970px);
+  --top: clamp(1rem, 3svh, 2.25rem);
+  position: relative; isolation: isolate; min-height: clamp(23rem, 39vw, 40rem);
+  overflow: hidden; overflow: clip;
 }
-
-.jp {
-  position: absolute;
-  top: clamp(0.5rem, 4vh, 3rem);
-  left: 0;
-  font-family: var(--jp);
-  font-weight: 600;
-  font-size: clamp(1rem, 2.2vw, 2rem);
-  letter-spacing: .3em;
-  z-index: 2;
-  animation: fade-right 1.1s .5s both;
+.stage .label, .signature { position: absolute; z-index: 3; }
+.stage .label { top: 8%; left: 0; font-size: 1.125rem; }
+.signature { bottom: 6%; right: 2%; font: 400 clamp(2rem, 5vw, 5.5rem)/1.2 var(--script); color: var(--red); transform: rotate(-6deg); }
+.wordmark, .outline { position: absolute; inset: 0; display: grid; place-items: center; font: 600 17.6vw/1 Montserrat, sans-serif; letter-spacing: -.055em; white-space: nowrap; }
+.wordmark span, .outline span { translate: var(--text-x, 0px) var(--text-y, 0px); padding-right: .055em; animation: rise .8s .12s var(--ease) both; }
+.person { width: auto; height: var(--height); position: absolute; top: var(--top); left: 50%; transform: translateX(-50%); translate: var(--x, 0px) var(--y, 0px); z-index: 1; }
+/* Both layers share the stage's coordinate system, including on resize. */
+.outline {
+  z-index: 2; pointer-events: none; color: transparent; -webkit-text-stroke: clamp(1px, .13vw, 2px) #fff;
+  mix-blend-mode: difference;
+  mask: var(--portrait) no-repeat calc(50% + var(--x, 0px)) calc(var(--top) + var(--y, 0px)) / auto var(--height);
+  -webkit-mask: var(--portrait) no-repeat calc(50% + var(--x, 0px)) calc(var(--top) + var(--y, 0px)) / auto var(--height);
 }
-
-/* no z-index here: the h1 must NOT create a stacking context, so the
-   .outline-word child (z-4) can layer above the person image (z-3) */
-.wordmark {
-  font-family: "Montserrat", sans-serif;
-  position: relative;
-  width: fit-content;
-  margin-inline: auto;
-  font-size: clamp(4rem, 16.8vw, 21rem);
-  font-weight: 600;
-  letter-spacing: .01em;
-  line-height: .9;
-  white-space: nowrap;
-  user-select: none;
+.hero-bottom { border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding-block: clamp(1.5rem, 3.5svh, 3rem); animation: rise .55s .45s var(--ease) both; }
+.hero-intro { font: 400 clamp(1.65rem, 2.65vw, 3rem)/1.16 var(--serif); text-wrap: balance; }
+.school { display: inline-flex; align-items: center; gap: .45em; min-height: 44px; margin-top: .1rem; color: var(--ink-soft); font-size: 1.0625rem; }
+.school img { width: 1.65em; filter: brightness(0); }
+.school:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+.hero-links { flex: none; display: grid; gap: .25rem; min-width: min(100%, 16rem); }
+.social { display: flex; justify-content: space-between; gap: 1.25rem; padding-inline: .35rem; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (max-aspect-ratio: 1/1) {
+  .stage { --height: min(106%, 82vw); --top: max(2rem, 100% - var(--height)); }
+  .signature { right: 1%; bottom: 7%; }
 }
-/* Keep parallax on the glyphs: translating h1 traps its z-4 outline below the portrait. */
-.wordmark .ltr,
-.wordmark .outline-word { translate: var(--wordmark-x, 0px) var(--wordmark-y, 0px); }
-.wordmark .ltr { display: inline-block; animation: rise .9s both; }
-.wordmark .ltr:nth-child(1) { animation-delay: .55s; }
-.wordmark .ltr:nth-child(2) { animation-delay: .62s; }
-.wordmark .ltr:nth-child(3) { animation-delay: .69s; }
-.wordmark .ltr:nth-child(4) { animation-delay: .76s; }
-.wordmark .ltr:nth-child(5) { animation-delay: .83s; }
-.wordmark .ltr:nth-child(6) { animation-delay: .90s; }
-.wordmark .ltr:nth-child(7) { animation-delay: .97s; }
-
-/* anchored to .hero, not .stage: top gap = 105vh - height, so the head
-   can never be clipped; width cap keeps text visible on narrow screens */
-.person {
-  position: absolute;
-  left: 50%;
-  bottom: -5vh;
-  transform: translateX(-50%);
-  height: min(100vh, 100vw, 1150px);
-  height: min(100svh, 100vw, 1150px); /* svh: stable under iOS URL-bar resize */
-  width: auto;
-  max-width: none;
-  z-index: 3;
-  filter: drop-shadow(0 30px 60px rgba(0,0,0,.25));
-  animation: person-in 1.3s .35s both;
-}
-@media (min-width: 1025px) {
-  .person {
-    width: auto;
-    height: min(92vh, 840px);
-    height: min(92svh, 840px);
-    bottom: 3vh;
-  }
-}
-
-/* exact 1:1 copy of the solid word, layered ABOVE the person (z-4 > z-3)
-   and masked by the person cutout: the stroked letters only appear where
-   the person covers the wordmark — per design. Mask position/size are
-   synced to the rendered person rect by js/effects.js; size 0 hides it
-   until that sync runs. */
-.outline-word {
-  position: absolute;
-  z-index: 4;
-  left: 0;
-  top: 0;
-  font: inherit;
-  letter-spacing: inherit;
-  line-height: inherit;
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--ink);
-  white-space: nowrap;
-  pointer-events: none;
-  -webkit-mask: url("../assets/pose-cutout.webp") no-repeat 0 0 / 0 0;
-  mask: url("../assets/pose-cutout.webp") no-repeat 0 0 / 0 0;
-  animation: fade-in 1.6s 1s both;
-}
-@media (min-width: 1025px) {
-  .outline-word {
-    -webkit-mask-image: url("../assets/pose-cutout-hero.webp?v=hero-crop-1");
-    mask-image: url("../assets/pose-cutout-hero.webp?v=hero-crop-1");
-  }
-}
-/* letters as inline-blocks to mirror the solid .ltr spans, so kerning and
-   advance widths lay out identically in both layers */
-.outline-word span { display: inline-block; }
-
-.script-word {
-  position: absolute;
-  z-index: 5;
-  right: 2%;
-  top: 62%;
-  font-family: var(--script);
-  font-size: clamp(3rem, 9vw, 9.5rem);
-  color: var(--ink);
-  text-shadow: 2px 2px 0 var(--bg), 4px 4px 14px rgba(0,0,0,.18);
-  pointer-events: none;
-  animation: fade-in 1.6s 1.25s both;
-}
-
-/* ============ hero bottom ============ */
-.hero-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 2rem;
-  position: relative;
-  z-index: 6;
-}
-
-.meta { font-size: clamp(.78rem, 1.15vw, 1.05rem); line-height: 1.75; animation: fade-up 1s 1.1s both; }
-.meta em { font-style: normal; color: var(--ink-soft); }
-
-.contact { text-align: right; font-size: clamp(.78rem, 1.15vw, 1.05rem); line-height: 1.75; animation: fade-up 1s 1.25s both; }
-.contact a { text-decoration: none; position: relative; }
-.contact a::after {
-  content: ""; position: absolute; left: 0; bottom: -1px;
-  width: 100%; height: 1px; background: var(--ink);
-  transform: scaleX(0); transform-origin: right; transition: transform .35s ease;
-}
-.contact a:hover::after { transform: scaleX(1); transform-origin: left; }
-
-.scroll-hint {
-  position: absolute;
-  left: 50%; bottom: 1.1rem;
-  transform: translateX(-50%);
-  width: 26px; height: 42px;
-  border: 1.5px solid var(--ink-soft);
-  border-radius: 14px;
-  z-index: 7;
-  animation: fade-in 1s 2s both;
-}
-.scroll-hint span {
-  position: absolute; left: 50%; top: 7px;
-  width: 3px; height: 8px; border-radius: 2px;
-  background: var(--ink-soft);
-  transform: translateX(-50%);
-  /* a cue, not an infinite loop: pulses twice, then rests */
-  animation: wheel 1.6s 2 ease-in-out;
-}
-
-/* ============ keyframes ============ */
-@keyframes rise { from { opacity: 0; transform: translateY(60%) } to { opacity: 1; transform: none } }
-@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
-@keyframes fade-up { from { opacity: 0; transform: translateY(26px) } to { opacity: 1; transform: none } }
-@keyframes fade-down { from { opacity: 0; transform: translateY(-20px) } to { opacity: 1; transform: none } }
-@keyframes fade-right { from { opacity: 0; transform: translateX(-26px) } to { opacity: 1; transform: none } }
-@keyframes person-in { from { opacity: 0; transform: translateX(-50%) translateY(5%) } to { opacity: 1; transform: translateX(-50%) } }
-@keyframes wheel { 0%,100% { transform: translate(-50%,0); opacity:1 } 60% { transform: translate(-50%,12px); opacity:0 } }
-
-/* ============ responsive ============ */
 @media (max-width: 760px) {
-  .hero {
-    display: grid;
-    grid-template-rows: auto auto auto;
-    align-content: space-between;
-    justify-content: stretch;
-    padding-bottom: 4.5rem;
-  }
-  .hero-top { grid-column: 1; grid-row: 1; flex-direction: column; align-items: flex-start; gap: .8rem; }
-  .sig-block { align-self: flex-end; align-items: flex-end; }
-  .sig { font-size: 1.5rem; }
-  .uit-text span:last-child { display: none; }
-  .jp {
-    position: relative; z-index: 4;
-    margin-bottom: auto; padding-top: .5rem;
-    font-size: .95rem; letter-spacing: .22em;
-    text-shadow: 1px 1px 0 var(--bg), -1px -1px 0 var(--bg), 1px -1px 0 var(--bg), -1px 1px 0 var(--bg), 0 0 8px var(--bg);
-  }
-  .stage {
-    grid-column: 1; grid-row: 2;
-    flex-direction: column; align-items: flex-start; justify-content: flex-end;
-    min-height: clamp(17rem, 40vh, 24rem);
-    min-height: clamp(17rem, 40svh, 24rem);
-  }
-  .wordmark {
-    position: absolute;
-    inset-inline: 0;
-    top: 56%;
-    margin-inline: auto;
-    font-size: clamp(3rem, 15vw, 7.2rem);
-    text-align: left;
-  }
-  .hero > picture { display: none; }
-  .script-word { right: 4%; top: 74%; font-size: 14vw; }
-  .hero-bottom { grid-column: 1; grid-row: 3; flex-direction: column; align-items: flex-start; gap: 1rem; }
-  .contact { text-align: left; }
-  .scroll-hint { display: none; }
-}
-
-@media (max-width: 760px) and (orientation: landscape) {
-  .wordmark { top: 50%; }
-  .script-word { top: 77%; font-size: clamp(3rem, 9vw, 5.25rem); }
-}
-
-@media (min-width: 400px) and (max-width: 760px) and (orientation: portrait) and (min-aspect-ratio: 4 / 5) {
-  .wordmark { top: 58%; }
-  .script-word { top: 80%; font-size: clamp(2.25rem, 8vw, 4rem); }
-}
-
-@media (min-width: 761px) and (max-width: 1024px) {
-  .person {
-    bottom: clamp(9rem, 13vh, 12rem);
-    bottom: clamp(9rem, 13svh, 12rem);
-    height: min(72vh, 72vw, 650px);
-    height: min(72svh, 72vw, 650px);
-  }
-}
-
-/* ============ opening curtain gate ============
-   While the curtain covers the page, hold every hero entrance animation
-   at its first frame. effects.js removes html.curtain as the panel
-   starts lifting, releasing the entrance to play through the reveal. */
-html.curtain-active .hero *,
-html.curtain-active .hero *::before,
-html.curtain-active .hero *::after {
-  animation-play-state: paused !important;
+  .stage { --portrait: url('/assets/portrait-small.webp'); --height: min(110% - 3rem, 99vw); --top: max(3.2rem, 100% - var(--height)); min-height: 20rem; }
+  .stage .label { inset: .9rem 0 auto; text-align: center; font-size: .875rem; }
+  .signature { inset: auto 0 3%; text-align: center; font-size: clamp(2.25rem, 9.6vw, 3.25rem); color: white; text-shadow: 0 1px 4px #1515159c; }
+  .wordmark, .outline { padding-top: 3rem; font-size: 18vw; }
+  .hero-bottom { flex-direction: column; align-items: stretch; padding: 1.35rem 0 .7rem; gap: 1rem; }
+  .hero-intro { font-size: clamp(1.7rem, 6.3vw, 2.2rem); }
+  .school { font-size: 1rem; }
 }

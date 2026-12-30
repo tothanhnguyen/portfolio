@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740" role="img" aria-labelledby="title desc">
+  <title id="title">Laplace — how a reminder gets saved</title>
+  <desc id="desc">The Telegram bot asks the Python agent to read a source. The agent proposes a reminder. Only the requester can confirm it. SQLite stores the approval and reminder together. The FastAPI dashboard exposes the tool trace.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 40V0H40" fill="none" stroke="#101010" stroke-opacity=".08"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5 0 10Z" fill="#742016"/>
+    </marker>
+  </defs>
+  <style>
+    text { font: 22px Georgia, serif; fill:#30343a }
+    .heading { font-size:34px; fill:#101114 }
+    .key { font: 19px Menlo, monospace; fill:#742016; letter-spacing:1px }
+    .box { fill:#f9f9f7; stroke:#222; stroke-width:2 }
+  </style>
+  <rect width="1200" height="740" fill="#eeeDEA"/>
+  <rect width="1200" height="740" fill="url(#grid)"/>
+  <text class="key" x="56" y="64">02 / LAPLACE</text>
+  <text class="heading" x="1144" y="65" text-anchor="end">From a source to a reminder</text>
+  <path d="M56 94H1144" stroke="#222" stroke-width="2"/>
+  <g fill="none" stroke="#742016" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M366 230H443"/>
+    <path d="M754 230H831" marker-start="url(#arrow)"/>
+    <path d="M600 316V452"/>
+    <path d="M443 540H366"/>
+    <path d="M754 286H795V540H831" stroke-dasharray="7 6"/>
+  </g>
+  <g class="box">
+    <rect x="56" y="144" width="310" height="172"/>
+    <rect x="445" y="144" width="310" height="172"/>
+    <rect x="834" y="144" width="310" height="172"/>
+    <rect x="56" y="454" width="310" height="172" stroke="#742016"/>
+    <rect x="445" y="454" width="310" height="172" stroke="#742016"/>
+    <rect x="834" y="454" width="310" height="172"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="key" x="211" y="187">01 / REQUEST</text>
+    <text class="heading" x="211" y="240">Telegram</text>
+    <text x="211" y="280">aiogram bot</text>
+    <text class="key" x="600" y="187">02 / REASON</text>
+    <text class="heading" x="600" y="240">Python agent</text>
+    <text x="600" y="280">Select tools and cite</text>
+    <text class="key" x="989" y="187">READ ONLY</text>
+    <text class="heading" x="989" y="240">Sources</text>
+    <text x="989" y="280">PDF, DOCX, text, web</text>
+    <text class="key" x="211" y="497">04 / COMMIT</text>
+    <text class="heading" x="211" y="550">SQLite</text>
+    <text x="211" y="590">Approval + reminder</text>
+    <text class="key" x="600" y="497">03 / CONFIRM</text>
+    <text class="heading" x="600" y="550">Telegram</text>
+    <text x="600" y="590">Requester approval</text>
+    <text class="key" x="989" y="497">TRACE</text>
+    <text class="heading" x="989" y="550">FastAPI</text>
+    <text x="989" y="590">Review calls and citations</text>
+  </g>
+  <text x="621" y="392">Preview</text>
+  <text class="key" x="56" y="694">DECLINED OR EXPIRED / NO REMINDER CREATED</text>
+</svg>

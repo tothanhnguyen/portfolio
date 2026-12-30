@@ -3,50 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#d8d7d4">
-  <title>T'NGUYEN — About</title>
-  <meta name="description" content="Thành Nguyên — Software Engineering student at UIT. The practice behind the work: software, frontend, AI-assisted engineering, and the directions still being explored.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="T'NGUYEN — About">
-  <meta property="og:description" content="The practice behind the work: software, frontend, AI-assisted engineering.">
-  <meta property="og:image" content="/assets/pose-cutout.png">
+  <meta name="theme-color" content="#f1f1f1">
+  <title>About Thành Nguyên — Full-stack Developer</title>
+  <meta name="description" content="Software engineering at UIT, Vietnam. How I build web systems and AI agents, what I learned on a four-person team, and where I want to work next.">
+  <link rel="canonical" href="https://portfolio-ttnguyen.vercel.app/about/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="About Thành Nguyên — Full-stack Developer">
+  <meta property="og:description" content="Software engineering student at UIT, looking for a full-stack or backend internship.">
+  <meta property="og:image" content="https://portfolio-ttnguyen.vercel.app/assets/portfolio-cover.jpg?v=31">
+  <meta property="og:image:alt" content="Thành Nguyên — software engineering portfolio">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="/css/base.css?v=rethena-1">
-  <link rel="stylesheet" href="/css/about.css?v=260921-motion">
+  <link rel="preload" as="font" type="font/ttf" href="/assets/fonts/rethena-demo.ttf" crossorigin>
+  <link rel="stylesheet" href="/css/base.css?v=7.2">
+  <link rel="stylesheet" href="/css/about.css?v=7.4">
+  <link rel="stylesheet" href="/css/glass.css?v=7.4">
 </head>
 <body>
 
   <a class="skip-link" href="#main">Skip to content</a>
-  <!-- About opening curtain: progressive enhancement only. -->
-  <script>
-  (function () {
-    try {
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      var root = document.documentElement;
-      root.classList.add("curtain-active");
-      var panel = document.createElement("div");
-      panel.className = "curtain";
-      panel.setAttribute("aria-hidden", "true");
-      panel.innerHTML = '<span class="curtain-mark">ABOUT</span><span class="curtain-sig" lang="vi">Thành Nguyên</span>';
-      document.body.appendChild(panel);
-      setTimeout(function () {
-        root.classList.remove("curtain-active");
-        if (panel.parentNode) panel.parentNode.removeChild(panel);
-      }, 2600);
-    } catch (e) { /* private mode / ancient browser: no curtain */ }
-  })();
-  </script>
 
   <header class="page-head">
     <a class="brand" href="/">T<em>’</em>NGUYEN</a>
     <nav class="site-nav" aria-label="Primary">
       <a href="/#projects">Work</a>
       <a href="/about/" aria-current="page">About</a>
-      <a href="/#contact">Contact</a>
+      <a href="#contact">Contact</a>
+      <a class="resume-link" href="/ttnguyen_resume.pdf" target="_blank" rel="noopener">Résumé</a>
     </nav>
   </header>
 
@@ -56,95 +41,75 @@
     <section class="chapter chapter--identity" id="identity">
       <div class="identity-grid">
         <div class="identity-copy">
-          <p class="kicker">( identity )</p>
-          <h1 class="identity">
+          <p class="kicker">About / Full-stack developer</p>
+          <h1 class="identity" lang="vi">
             <span class="identity-script" lang="vi">Tô</span>
             <span class="identity-word" lang="vi">Thành</span>
             <span class="identity-word" lang="vi">Nguyên</span>
           </h1>
-          <p class="identity-role">Software Engineering — University of Information Technology, VNU-HCM</p>
-        </div>
-        <figure class="identity-portrait">
-          <div class="identity-portrait-frame">
-            <img class="identity-portrait-image" src="/assets/about-focus.webp"
-                 alt="Portrait of Thành Nguyên with a geometric focus frame"
-                 width="941" height="1672" fetchpriority="high">
+          <p class="identity-role">Software Engineering · <a href="https://www.uit.edu.vn/" target="_blank" rel="noopener">UIT, VNU-HCM</a></p>
+          <p class="lede">Based in Ho Chi Minh City. I’m looking for a full-stack or backend internship.</p>
+          <div class="actions">
+            <a href="mailto:tothanhnguyen2006@gmail.com">Get in touch</a>
+            <a href="/#projects">Selected work</a>
           </div>
-        </figure>
+        </div>
+        <img class="identity-portrait" src="/assets/about-focus.webp?v=2"
+             alt="Portrait of Thành Nguyên with a geometric focus frame"
+             width="941" height="1672" fetchpriority="high">
       </div>
     </section>
 
     <!-- ============ introduction ============ -->
     <section class="chapter chapter--intro" id="introduction">
-      <p class="kicker">( introduction )</p>
-      <h2>I build software.</h2>
-      <p class="lede">Student of Software Engineering at the University of Information Technology (UIT),
-        VNU-HCM — class of <strong>2024</strong>, based in Ho Chi Minh City. I build web systems
-        end to end, and I work with AI-assisted engineering daily. My bias: small surfaces,
-        clear boundaries, and code that explains itself.</p>
+      <p class="kicker">01 / Introduction</p>
+      <h2>Why I like backend work</h2>
+      <p class="lede">On a booking calendar, a room is either free or taken. The part I like figuring out is what happens in the few milliseconds when two people both see “free” and click at once. For MowStudio, I made the database check the room again before it accepts a booking.</p>
     </section>
 
     <!-- ============ practice ============ -->
     <section class="chapter chapter--practice" id="practice">
-      <p class="kicker">( practice )</p>
-      <h2 class="section-title">Practice</h2>
+      <p class="kicker">02 / How I work</p>
+      <h2 class="section-title">Notes from three projects</h2>
       <ol class="practice-list">
         <li class="row">
           <span class="row-num">01</span>
           <div class="row-main">
-            <h3>Software</h3>
-            <p>Systems thinking in practice — architecture, boundaries, concurrency. A modular
-              monolith with transaction-safe bookings and payment webhooks, and a twelve-service
-              distributed system.</p>
+            <h3>Keeping a team in sync</h3>
+            <p>Three classmates and I built a chat app. I wrote the gRPC contracts our services shared, so we could work on both sides of an API without guessing what the other side would send.</p>
           </div>
           <p class="row-src">
-            <a href="/projects/mowstudio/">MowStudio →</a>
-            <a href="/projects/chat-server/">Chat Server →</a>
+            <a href="/projects/chat-server/#contribution">My part in Chat Server</a>
           </p>
         </li>
         <li class="row">
           <span class="row-num">02</span>
           <div class="row-main">
-            <h3>Frontend</h3>
-            <p>Interfaces people touch first — server-rendered pages, real design decisions,
-              responsive layouts, motion that earns its place. Booking wizards, admin dashboards,
-              and this site, built by hand.</p>
+            <h3>Booking without an account</h3>
+            <p>I wanted someone booking a room for the first time to be able to pay a deposit without creating a password. I built a guest checkout and a way to claim past bookings later.</p>
           </div>
           <p class="row-src">
-            <a href="/projects/mowstudio/">MowStudio →</a>
-            <a href="/">This site →</a>
+            <a href="/projects/mowstudio/">MowStudio</a>
           </p>
         </li>
         <li class="row">
           <span class="row-num">03</span>
           <div class="row-main">
-            <h3>AI-Assisted Engineering</h3>
-            <p>I use Orca and OMP in my daily development work. For my individual project at UIT,
-              I built <strong>Laplace AI Agent</strong>, a Telegram assistant that reads documents,
-              searches the web and asks for approval before changing a reminder. Its web dashboard
-              shows which sources the agent actually opened.</p>
+            <h3>When the bot got the deadline wrong</h3>
+            <p>In one Laplace test, a document failed to open and the assistant answered anyway. The dashboard I built let me trace the mistake back to that missing read. Now I check which sources the bot opened, not just what it says.</p>
           </div>
           <p class="row-src">
-            <a href="/projects/laplace/">Laplace AI Agent →</a>
-            <a href="https://github.com/tothanhnguyen/Laplace-Demon--Ai-Agent" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="/projects/laplace/">Laplace AI Agent</a>
+            <a href="https://github.com/tothanhnguyen/Laplace-Demon--Ai-Agent" target="_blank" rel="noopener">GitHub</a>
           </p>
-        </li>
-        <li class="row">
-          <span class="row-num">04</span>
-          <div class="row-main">
-            <h3>Vision <em class="row-tag">Exploring</em></h3>
-            <p>Interfaces and systems that see — computer vision as a direction under study,
-              not a claim of experience.</p>
-          </div>
-          <p class="row-src"><span class="row-note">Direction, not track record</span></p>
         </li>
       </ol>
     </section>
 
     <!-- ============ context ============ -->
     <section class="chapter chapter--context" id="context">
-      <p class="kicker">( context )</p>
-      <h2 class="section-title">Context</h2>
+      <p class="kicker">03 / Background</p>
+      <h2 class="section-title">At UIT and beyond</h2>
       <ul class="context-list">
         <li class="row">
           <span class="row-when">2024 — 2028 <i>expected</i></span>
@@ -161,10 +126,10 @@
           </div>
         </li>
         <li class="row">
-          <span class="row-when">July 2026 — Sep 2026</span>
+          <span class="row-when">Jul 2026 — Present</span>
           <div class="row-main">
             <h3>MowStudio</h3>
-            <p>Personal, end-to-end — booking infrastructure for creative studios.</p>
+            <p>I built the booking site and the staff calendar for photo, podcast and music studios.</p>
           </div>
         </li>
         <li class="row">
@@ -178,7 +143,14 @@
           <span class="row-when">2026</span>
           <div class="row-main">
             <h3>Top 9 Student Leaders</h3>
-            <p>Recognized at the University of Information Technology.</p>
+            <p>Recognized by the UIT Student Association.</p>
+          </div>
+        </li>
+        <li class="row">
+          <span class="row-when">Outside class</span>
+          <div class="row-main">
+            <h3>Campus life</h3>
+            <p>I’m a member of WebDev Studios and the LossLess Pioneering Arts Club at UIT.</p>
           </div>
         </li>
       </ul>
@@ -186,14 +158,15 @@
 
     <!-- ============ contact ============ -->
     <section class="chapter chapter--contact" id="contact">
-      <p class="kicker">( contact )</p>
+      <p class="kicker">04 / Contact</p>
       <h2>Say <span class="script-inline">hello</span></h2>
       <div class="contact-wrap">
         <a class="contact-primary" href="mailto:tothanhnguyen2006@gmail.com">tothanhnguyen2006@gmail.com</a>
         <div class="contact-secondary">
-          <a href="https://github.com/tothanhnguyen" target="_blank" rel="noopener">GitHub ↗</a>
-          <a href="/ttnguyen_resume.pdf" target="_blank" rel="noopener">Résumé ↓</a>
-          <a href="/#projects">Selected work →</a>
+          <a href="https://github.com/tothanhnguyen" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/tothanhnguyen26" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="resume-link" href="/ttnguyen_resume.pdf" target="_blank" rel="noopener">Résumé</a>
+          <a href="/#projects">Selected work</a>
         </div>
       </div>
     </section>
@@ -202,9 +175,10 @@
 
   <footer class="footer">
     <span>© <span id="year">2026</span> Thành Nguyên</span>
-    <a href="#identity">Back to top ↑</a>
+    <a href="#identity">Back to top</a>
   </footer>
 
-  <script src="/js/effects.js" defer></script>
+  <script src="/js/effects.js?v=7.4" defer></script>
+  <script src="/js/glass.js?v=7.4" defer></script>
 </body>
 </html>

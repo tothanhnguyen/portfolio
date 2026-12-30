@@ -2,257 +2,164 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#d8d7d4">
-  <title>T'NGUYEN — Full-stack Developer</title>
-  <meta name="description" content="Thành Nguyên — Full-stack Developer &amp; AI Agent Orchestrator. Web systems, desktop applications and AI agents. Java, C#/.NET, JavaScript, Python.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f1f1">
+  <title>Thành Nguyên — Full-stack Developer</title>
+  <meta name="description" content="Tô Thành Nguyên, software engineering student at UIT. Selected work in web applications, distributed services and AI agents.">
+  <link rel="canonical" href="https://portfolio-ttnguyen.vercel.app/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="T'NGUYEN — Full-stack Developer">
-  <meta property="og:description" content="Thành Nguyên — Full-stack Developer &amp; AI Agent Orchestrator. Web systems, desktop applications and AI agents.">
-  <meta property="og:image" content="/assets/pose-cutout.png">
+  <meta property="og:title" content="Thành Nguyên — Full-stack Developer">
+  <meta property="og:description" content="A booking system, a Telegram assistant and a distributed chat platform. Selected software engineering work from UIT, Vietnam.">
+  <meta property="og:image" content="https://portfolio-ttnguyen.vercel.app/assets/portfolio-cover.jpg?v=31">
+  <meta property="og:image:alt" content="Thành Nguyên — full-stack developer at UIT">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Great+Vibes&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="/css/base.css?v=rethena-1">
-  <link rel="stylesheet" href="/css/hero.css?v=wordmark-outline-1">
-  <link rel="stylesheet" href="/css/sections.css?v=260921-motion">
+  <link rel="preload" as="image" href="/assets/portrait-small.webp" media="(max-width: 760px)" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-latin-600-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/ttf" href="/assets/fonts/rethena-demo.ttf" crossorigin>
+  <link rel="stylesheet" href="/css/base.css?v=7.2">
+  <link rel="stylesheet" href="/css/hero.css?v=7.4">
+  <link rel="stylesheet" href="/css/sections.css?v=7.4">
+  <link rel="stylesheet" href="/css/glass.css?v=7.4">
 </head>
 <body>
-
   <a class="skip-link" href="#main">Skip to content</a>
-  <!-- Opening curtain: injected here (never in static CSS/HTML) so no-JS,
-       reduced motion and repeat visits never see it. effects.js lifts it
-       and the hero entrance plays through; a 2.6s safety timeout clears
-       everything if effects.js fails to load. -->
-  <script>
-  (function () {
-    try {
-      if (sessionStorage.getItem("tnIntroSeen")) return;
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      var root = document.documentElement;
-      root.classList.add("curtain-active");
-      var panel = document.createElement("div");
-      panel.className = "curtain";
-      panel.setAttribute("aria-hidden", "true");
-      panel.innerHTML = '<span class="curtain-mark">T’NGUYEN</span><span class="curtain-sig" lang="vi">Thành Nguyên</span>';
-      document.body.appendChild(panel);
-      sessionStorage.setItem("tnIntroSeen", "1");
-      setTimeout(function () {
-        root.classList.remove("curtain-active");
-        if (panel.parentNode) panel.parentNode.removeChild(panel);
-      }, 2600);
-    } catch (e) { /* private mode / ancient browser: no curtain */ }
-  })();
-  </script>
-
-  <!-- ============ HERO (identity preserved) ============ -->
   <header class="hero" id="top">
-    <div class="hero-top">
-      <div class="uit-block" data-depth="0.4" data-scroll="0.2">
-        <a href="https://www.uit.edu.vn/" target="_blank" rel="noopener" aria-label="UIT — University of Information Technology">
-          <img class="uit-orbit" src="/assets/uit-logo.png" alt="UIT logo" width="116" height="94">
-        </a>
-        <div class="uit-text">
-          <strong>UIT</strong>
-          <span>University of Information Technology</span>
-          <span>Vietnam National University — Ho Chi Minh City</span>
-        </div>
-      </div>
-
-      <div class="hero-aside">
-        <div class="sig-block" data-depth="0.4" data-scroll="0.2">
-          <span class="sig">Thành Nguyên</span>
-          <span class="dob">01 · 01 · 2006</span>
-        </div>
-        <nav class="site-nav hero-nav" aria-label="Primary">
-          <a href="#projects">Work</a>
-          <a href="/about/">About</a>
-          <a href="#contact">Contact</a>
-        </nav>
-      </div>
+    <div class="page-head">
+      <a class="brand" href="/">T<em>’</em>NGUYEN</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#projects" aria-current="true">Work</a>
+        <a href="/about/">About</a>
+        <a href="#contact">Contact</a>
+        <a class="resume-link" href="/ttnguyen_resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      </nav>
     </div>
-
     <div class="stage">
-      <p class="jp" lang="ja" data-depth="0.6" data-scroll="0.5">フルスタックデベロッパー</p>
-      <h1 class="wordmark" data-depth="0.25" data-scroll="0.35" aria-label="tnguyen">
-        <span class="ltr">t</span><span class="ltr">n</span><span class="ltr">g</span><span class="ltr">u</span><span class="ltr">y</span><span class="ltr">e</span><span class="ltr">n</span>
-        <!-- same word, exactly superimposed; masked by the person cutout so the
-             stroked letters only appear where the person covers the solid ones -->
-        <span class="outline-word" aria-hidden="true"><span>t</span><span>n</span><span>g</span><span>u</span><span>y</span><span>e</span><span>n</span></span>
-      </h1>
-      <span class="script-word" data-depth="0.55" data-scroll="0.6" aria-hidden="true">Software</span>
+      <p class="label" lang="ja">フルスタックエンジニア</p>
+      <h1 class="wordmark" aria-label="Tô Thành Nguyên"><span>tnguyen</span></h1>
+      <picture>
+        <source media="(max-width: 760px)" srcset="/assets/portrait-small.webp">
+        <img class="person" src="/assets/portrait.webp" alt="Portrait of Thành Nguyên" width="515" height="800" fetchpriority="high">
+      </picture>
+      <div class="outline" aria-hidden="true"><span>tnguyen</span></div>
+      <span class="signature" lang="vi">Thành Nguyên</span>
     </div>
-
-    <picture>
-      <source media="(min-width: 1025px)" srcset="/assets/pose-cutout-hero.webp?v=hero-crop-1" type="image/webp">
-      <source media="(max-width: 1024px)" srcset="/assets/pose-cutout.webp" type="image/webp">
-      <source media="(max-width: 1024px)" srcset="/assets/pose-cutout.png" type="image/png">
-      <img class="person" data-depth="0.12" data-scroll="0.85" src="/assets/pose-cutout-hero.png?v=hero-crop-1" alt="Portrait of Thành Nguyên"
-           width="515" height="800" fetchpriority="high">
-    </picture>
-
     <div class="hero-bottom">
-      <ul class="meta" data-depth="0.3" data-scroll="0.1">
-        <li><em>role:</em> Full-stack Developer &amp; AI Agent Orchestrator</li>
-        <li><em>location:</em> Vietnam</li>
-        <li><em>focus:</em> [ Web Systems, Desktop Apps, AI Agents ]</li>
-        <li><em>stack:</em> [ Java, C#/.NET, JavaScript, Python ]</li>
-        <li><em>mindset:</em> Minimal — Clean architecture, zero clutter</li>
-      </ul>
-      <ul class="contact" data-depth="0.3" data-scroll="0.1">
-        <li><a href="tel:+84383993152">0383993152</a></li>
-        <li><a href="https://github.com/tothanhnguyen" target="_blank" rel="noopener">github.com/tothanhnguyen</a></li>
-        <li><a href="mailto:tothanhnguyen2006@gmail.com">tothanhnguyen2006@gmail.com</a></li>
-      </ul>
+      <div>
+        <p class="hero-intro">I build web apps, backend services and AI agents.</p>
+        <a class="school" href="https://www.uit.edu.vn/" target="_blank" rel="noopener" title="University of Information Technology, VNU-HCM" aria-label="Software Engineering at UIT — University of Information Technology, VNU-HCM (opens in a new tab)">
+          <img src="/assets/uit-logo.png" width="116" height="94" alt="">
+          Software Engineering at UIT
+        </a>
+      </div>
+      <div class="hero-links">
+        <a class="work-link" href="#projects">Selected work</a>
+        <div class="social">
+          <a href="https://github.com/tothanhnguyen" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/tothanhnguyen26" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:tothanhnguyen2006@gmail.com">Email</a>
+        </div>
+      </div>
     </div>
-
-    <a class="scroll-hint" href="#projects" aria-label="Scroll down to selected work">
-      <span></span>
-    </a>
   </header>
 
   <main id="main">
-
-    <!-- ============ SELECTED WORK ============ -->
-    <section class="work section" id="projects">
-      <h2 class="section-title" data-reveal><span>Selected Work</span></h2>
-
-      <div class="work-list" data-reveal-group>
-        <article class="project-row" data-reveal>
-          <div class="project-id">
-            <span class="project-num">01</span>
-            <h3 class="project-name"><a href="/projects/mowstudio/">MowStudio</a></h3>
-            <p class="project-meta">Personal project · July 2026 — Sep 2026</p>
-          </div>
-          <div class="project-info">
-            <p class="project-premise">Booking infrastructure for creative studios.</p>
-            <p class="project-stack">Next.js · TypeScript · PostgreSQL</p>
-            <a class="project-cta" href="/projects/mowstudio/">View project <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="project-row" data-reveal>
-          <div class="project-id">
-            <span class="project-num">02</span>
-            <h3 class="project-name"><a href="/projects/chat-server/">Chat Server Microservices</a></h3>
-            <p class="project-meta">Team project · 2026</p>
-          </div>
-          <div class="project-info">
-            <p class="project-premise">Real-time messaging across distributed services.</p>
-            <p class="project-team">4-member team — I built the shared gRPC contracts, the file service, and contributed to the desktop UI/UX.</p>
-            <p class="project-stack">Java · Spring Boot · gRPC · RabbitMQ</p>
-            <a class="project-cta" href="/projects/chat-server/">View project <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="project-row" data-reveal>
-          <div class="project-id">
-            <span class="project-num">03</span>
-            <h3 class="project-name"><a href="/projects/laplace/">Laplace AI Agent</a></h3>
-            <p class="project-meta">Solo project · UIT · 2026</p>
-          </div>
-          <div class="project-info">
-            <p class="project-premise">A Telegram assistant that finds deadlines in documents and asks before setting reminders.</p>
-            <p class="project-stack">Python · aiogram · FastAPI · SQLite</p>
-            <a class="project-cta" href="/projects/laplace/">View project <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
+    <section class="section work" id="projects">
+      <div class="section-head" data-reveal>
+        <h2>Selected Work</h2><span class="label">01 — 03 / 2026</span>
       </div>
-    </section>
-
-    <!-- ============ CAPABILITIES ============ -->
-    <section class="capabilities section" id="focus">
-      <p class="kicker" data-reveal>( capabilities )</p>
-      <h2 class="section-sub" data-reveal>Capabilities</h2>
-      <ol class="cap-list" data-reveal-group>
-        <li class="cap-row" data-reveal>
-          <span class="cap-num">01</span>
-          <h3 class="cap-name"><a href="/projects/mowstudio/">Web Systems</a></h3>
-          <p class="cap-desc">End-to-end web applications — from API design and data modeling to responsive, fast interfaces.</p>
-        </li>
-        <li class="cap-row" data-reveal>
-          <span class="cap-num">02</span>
-          <h3 class="cap-name"><a href="/projects/chat-server/">Microservices</a></h3>
-          <p class="cap-desc">Distributed systems with Spring Boot and gRPC — shipped with Docker, Kubernetes, Jenkins, and Prometheus/Grafana observability.</p>
-        </li>
-        <li class="cap-row" data-reveal>
-          <span class="cap-num">03</span>
-          <h3 class="cap-name"><a href="/about/">AI-Assisted Engineering</a></h3>
-          <p class="cap-desc">Agent orchestration with Claude Code and Codex — pipelines that plan, build, test, and document, with human review at every gate.</p>
-        </li>
-        <li class="cap-row" data-reveal>
-          <span class="cap-num">04</span>
-          <h3 class="cap-name"><a href="/projects/laplace/">AI Agents</a></h3>
-          <p class="cap-desc">Building agents that cite their sources, ask for approval before making changes, and record each step for review.</p>
-        </li>
-      </ol>
-    </section>
-
-    <!-- ============ STACK ============ -->
-    <section class="stack-section section" id="stack">
-      <p class="kicker" data-reveal>( stack )</p>
-      <h2 class="section-sub" data-reveal>Stack</h2>
-      <ul class="stack-list" data-reveal-group>
-        <li data-reveal>
-          <span class="stack-name">Java</span>
-          <span class="stack-index">01</span>
-          <small>Spring Boot · Spring Cloud · gRPC — distributed services &amp; concurrency</small>
-        </li>
-        <li data-reveal>
-          <span class="stack-name">TypeScript</span>
-          <span class="stack-index">02</span>
-          <small>Next.js · React · Node.js — typed from database to interface</small>
-        </li>
-        <li data-reveal>
-          <span class="stack-name">C# / .NET</span>
-          <span class="stack-index">03</span>
-          <small>ASP.NET &amp; desktop apps — with PHP · Laravel · SQL alongside</small>
-        </li>
-        <li data-reveal>
-          <span class="stack-name">DevOps</span>
-          <span class="stack-index">04</span>
-          <small>Docker · Kubernetes · Jenkins · GitHub Actions — pipelines &amp; observability</small>
-        </li>
-        <li data-reveal>
-          <span class="stack-name">Python</span>
-          <span class="stack-index">05</span>
-          <small>aiogram · FastAPI · SQLAlchemy — Telegram bots, task scheduling and AI agents</small>
-        </li>
-      </ul>
-    </section>
-
-    <!-- ============ ABOUT TEASER — short intro ============ -->
-    <section class="teaser section" id="about">
-      <p class="kicker" data-reveal>( about )</p>
-      <h2 class="teaser-intro" data-reveal><span>Software engineering student at UIT,
-        building web systems and AI agents.</span></h2>
-      <a class="teaser-cta" data-reveal href="/about/">More about me <span aria-hidden="true">→</span></a>
-    </section>
-
-    <!-- ============ CONTACT ============ -->
-    <section class="contact-section section" id="contact">
-      <p class="kicker" data-reveal>( contact )</p>
-      <h2 class="talk" data-reveal><span>Let’s<span class="script-inline">talk</span></span></h2>
-      <div class="contact-wrap" data-reveal-group>
-        <a class="contact-primary" data-reveal href="mailto:tothanhnguyen2006@gmail.com">tothanhnguyen2006@gmail.com</a>
-        <div class="contact-secondary" data-reveal>
-          <a href="https://github.com/tothanhnguyen" target="_blank" rel="noopener">GitHub ↗</a>
-          <a href="https://linkedin.com/in/tothanhnguyen26" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a href="tel:+84383993152">0383 993 152</a>
-          <a class="resume-link" href="/ttnguyen_resume.pdf" target="_blank" rel="noopener">Résumé ↓</a>
+      <div class="work-gallery">
+        <nav class="work-index" aria-label="Project index">
+          <span class="label">Index</span>
+          <a href="#work-mowstudio">
+            MowStudio
+            <img src="/assets/projects/mowstudio-detail.webp" width="512" height="288" alt="" loading="lazy">
+          </a>
+          <a href="#work-laplace">
+            Laplace<span> AI Agent</span>
+            <img src="/assets/projects/laplace-mark.webp" width="392" height="162" alt="" loading="lazy">
+          </a>
+          <a href="#work-chat">
+            Chat Server<span> Microservices</span>
+            <img src="/assets/projects/chat-server-detail.webp" width="528" height="297" alt="" loading="lazy">
+          </a>
+        </nav>
+        <div class="work-reel">
+          <article id="work-mowstudio">
+            <a class="work-piece" href="/projects/mowstudio/">
+              <div class="work-frame">
+                <img src="/assets/projects/mowstudio.webp" srcset="/assets/projects/mowstudio-small.webp 720w, /assets/projects/mowstudio.webp 1440w" sizes="auto" width="1440" height="810" alt="" loading="lazy">
+              </div>
+              <h3>MowStudio</h3>
+            </a>
+            <p>Guests can book a studio and pay the deposit without signing up.</p>
+            <div class="work-meta">Next.js · TypeScript · PostgreSQL <span>Solo project · Since Jul 2026</span></div>
+            <a class="work-source" href="https://github.com/tothanhnguyen/studio-booking-web" target="_blank" rel="noopener" aria-label="MowStudio on GitHub">GitHub</a>
+          </article>
+          <article id="work-laplace">
+            <a class="work-piece" href="/projects/laplace/">
+              <div class="work-frame">
+                <div class="laplace">
+                  <img src="/assets/projects/laplace-login.webp" srcset="/assets/projects/laplace-login-small.webp 222w, /assets/projects/laplace-login.webp 432w" sizes="auto" width="432" height="508" alt="" loading="lazy">
+                  <img src="/assets/projects/laplace.webp" srcset="/assets/projects/laplace-small.webp 460w, /assets/projects/laplace.webp 1078w" sizes="auto" width="1078" height="688" alt="" loading="lazy">
+                </div>
+              </div>
+              <h3>Laplace AI Agent</h3>
+            </a>
+            <p>A Telegram assistant that turns class notices into reminders you can review and approve.</p>
+            <div class="work-meta">Python · FastAPI · Docker <span>19/20 scenarios · 34.3% fewer tokens</span></div>
+            <a class="work-source" href="https://github.com/tothanhnguyen/Laplace-Demon--Ai-Agent" target="_blank" rel="noopener" aria-label="Laplace on GitHub">GitHub</a>
+          </article>
+          <article id="work-chat">
+            <a class="work-piece" href="/projects/chat-server/">
+              <div class="work-frame">
+                <img src="/assets/projects/chat-room.webp" srcset="/assets/projects/chat-room-small.webp 720w, /assets/projects/chat-room.webp 1710w" sizes="auto" width="1710" height="870" alt="" loading="lazy">
+              </div>
+              <h3>Chat Server Microservices</h3>
+            </a>
+            <p>Three classmates and I built a real-time chat app with 12 microservices.</p>
+            <div class="work-meta">Java · Spring Boot · gRPC <span>UIT: DevOps&nbsp;10/10 · Java&nbsp;9.5/10 · Microservices&nbsp;9.5/10</span></div>
+            <a class="work-source" href="https://github.com/Ncyntrq/ChatServerMicroservices" target="_blank" rel="noopener" aria-label="Chat Server on GitHub">GitHub</a>
+          </article>
         </div>
       </div>
     </section>
 
+    <section class="section expertise" id="focus">
+      <h2 data-reveal>Engineering Expertise</h2>
+      <ul id="stack" data-reveal-group>
+        <li data-reveal><h3><a href="/projects/mowstudio/">Web systems</a></h3><p>Booking flows, transaction safety and payment webhooks.</p><span class="stack">TypeScript · Next.js · React · PostgreSQL</span></li>
+        <li data-reveal><h3><a href="/projects/laplace/">AI agents</a></h3><p>Document retrieval, approval workflows and evaluation against real tasks.</p><span class="stack">Python · aiogram · FastAPI · SQLAlchemy</span></li>
+        <li data-reveal><h3><a href="/projects/chat-server/">Distributed services</a></h3><p>Shared API contracts, file storage and event-driven audit logs.</p><span class="stack">Java · Spring Boot · gRPC · RabbitMQ</span></li>
+        <li data-reveal><h3><a href="/projects/chat-server/#architecture">Delivery &amp; operations</a></h3><p>Automated builds, container deployment and service monitoring.</p><span class="stack">Docker · Kubernetes · Jenkins · Prometheus</span></li>
+      </ul>
+    </section>
+    <section class="section teaser" id="about" data-reveal>
+      <p class="kicker">About me</p>
+      <h2>I like the questions that come after “it works.”</h2>
+      <p class="lede">What if two people book the same room? What if the model skips a source? These are the cases I build and test for at UIT.</p>
+      <a class="text-link" href="/about/">More about me</a>
+    </section>
+    <section class="section contact-section" id="contact">
+      <h2 class="talk" data-reveal>Let’s <span class="script-inline">talk</span></h2>
+      <div class="contact-wrap">
+        <a class="contact-primary" href="mailto:tothanhnguyen2006@gmail.com">tothanhnguyen2006@gmail.com</a>
+        <div class="contact-secondary">
+          <a href="https://github.com/tothanhnguyen" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/tothanhnguyen26" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="tel:+84383993152">0383 993 152</a>
+          <a class="resume-link" href="/ttnguyen_resume.pdf" target="_blank" rel="noopener">Résumé</a>
+        </div>
+      </div>
+    </section>
   </main>
-
   <footer class="footer">
     <span>© <span id="year">2026</span> Thành Nguyên</span>
-    <a href="#top">Back to top ↑</a>
+    <a href="#top">Back to top</a>
   </footer>
-
-  <script src="/js/effects.js?v=wordmark-outline-1" defer></script>
+  <script src="/js/effects.js?v=7.4" defer></script>
+  <script src="/js/glass.js?v=7.4" defer></script>
 </body>
 </html>

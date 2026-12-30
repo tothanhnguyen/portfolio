@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="70" height="70" viewBox="0 0 70 70">
+  <defs>
+    <pattern id="weave" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 1.5H5M1.5 0V5" stroke="#fff" stroke-opacity=".34"/>
+      <path d="M0 3.5H5M3.5 0V5" stroke="#202124" stroke-opacity=".023"/>
+    </pattern>
+  </defs>
+  <rect width="70" height="70" fill="url(#weave)"/>
+  <g fill="none" stroke="#222326">
+    <path d="M0 35.5H70M35.5 0V70" stroke-opacity=".065"/>
+    <path d="M32.5 35.5H38.5M35.5 32.5V38.5" stroke-opacity=".3"/>
+  </g>
+  <circle cx="35.5" cy="35.5" r="1.1" fill="#222326" fill-opacity=".34"/>
+</svg>

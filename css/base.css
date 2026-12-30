@@ -97,7 +97,6 @@ a, button { touch-action: manipulation; }
   .contact-secondary { gap: .7rem; }
 }
 @media (max-width: 540px) {
-  .page-head { justify-content: center; padding-top: .125rem; }
   .footer { justify-content: center; }
 }
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {

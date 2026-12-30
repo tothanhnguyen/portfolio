@@ -28,33 +28,44 @@
     const links = Array.from(index.querySelectorAll('a'));
     const projects = links.map(link => document.getElementById(link.hash.slice(1)));
     const mobile = matchMedia('(max-width: 900px)');
-    const reel = document.querySelector('.work-reel');
-    let current, lastY = scrollY, anchorTop;
-    function measureIndex() {
-      anchorTop = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
-      syncIndex();
-    }
+    let current;
     function syncIndex() {
+      if (mobile.matches) return;
       const line = Math.min(innerHeight * .4, 320);
       let i = 0;
       while (i + 1 < projects.length && projects[i + 1].getBoundingClientRect().top <= line) i++;
-      // Make room for the project picker while reading down. Scrolling back reveals the main nav.
-      const bounds = mobile.matches && reel.getBoundingClientRect();
-      const inside = bounds && bounds.top <= anchorTop + 2 && bounds.bottom > anchorTop + index.offsetHeight;
-      const aligned = inside && projects[i].matches(':target')
-        && Math.abs(projects[i].getBoundingClientRect().top - anchorTop) < 2;
-      if (!inside || aligned || Math.abs(scrollY - lastY) > 12) {
-        document.documentElement.classList.toggle('browsing-work', inside && (aligned || scrollY > lastY));
-        lastY = scrollY;
-      }
       if (links[i] === current) return;
       current?.removeAttribute('aria-current');
       current = links[i];
       current.setAttribute('aria-current', 'location');
     }
-    measureIndex();
+    syncIndex();
     window.addEventListener('scroll', syncIndex, { passive: true });
-    window.addEventListener('resize', measureIndex);
+    window.addEventListener('resize', syncIndex);
+  }
+
+  const copy = document.querySelector('.copy-email');
+  if (copy) {
+    const address = document.querySelector('.contact-primary');
+    const status = document.querySelector('.copy-status');
+    let resetStatus;
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      clearTimeout(resetStatus);
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(address.textContent);
+          status.textContent = 'Email copied';
+          resetStatus = setTimeout(() => { status.textContent = ''; }, 2400);
+          return;
+        } catch (error) {
+          if (error.name !== 'NotAllowedError' && error.name !== 'SecurityError') throw error;
+        }
+      }
+      // Insecure context or clipboard permission denied: leave the address ready to copy.
+      window.getSelection().selectAllChildren(address);
+      status.textContent = 'Select Copy to finish';
+    });
   }
 
   const stage = document.querySelector('.stage');

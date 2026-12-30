@@ -1,7 +1,5 @@
 (() => {
-  const controls = document.querySelectorAll('.site-nav, .work-index');
   const opaque = matchMedia('(prefers-reduced-transparency: reduce), (forced-colors: active)');
-  const mobile = matchMedia('(max-width: 900px)');
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
   svg.setAttribute('width', 0);
@@ -21,7 +19,7 @@
     canvas.width = width;
     canvas.height = height;
     const radius = height / 2;
-    const bevel = Math.min(10, radius * .38);
+    const bevel = Math.min(11, radius * .42);
     ctx.fillStyle = 'rgb(128 128 0)';
     ctx.fillRect(0, 0, width, height);
     const map = ctx.getImageData(0, 0, width, height);
@@ -107,7 +105,7 @@
   const nav = document.querySelector('.site-nav');
   const links = [...nav.querySelectorAll('a')];
   // On narrow screens the brand occupies its own row above the navigation.
-  const stacked = matchMedia('(max-width: 540px)');
+  const stacked = matchMedia('(max-width: 640px)');
   let navScroll;
   function dockNav() {
     const offset = Math.min(44, Math.max(0, scrollY));
@@ -126,50 +124,79 @@
   stacked.addEventListener('change', syncDock);
   syncDock();
 
-  const pageLink = nav.querySelector('[aria-current]');
-  const pageState = pageLink.getAttribute('aria-current');
   const drop = document.createElement('span');
   drop.className = 'nav-drop';
   drop.setAttribute('aria-hidden', 'true');
   nav.append(drop);
 
-  let selected, slide;
+  let selected = nav.querySelector('[aria-current]');
+  let slide;
   function placeDrop() {
     drop.style.width = `${selected.offsetWidth}px`;
     drop.style.transform = `translateX(${selected.offsetLeft}px)`;
   }
-  const contact = document.getElementById('contact');
-  const contactLink = links.find(link => link.hash === '#contact');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   function select(link) {
     if (selected === link) return;
-    const from = selected && drop.getBoundingClientRect();
+    const from = drop.getBoundingClientRect();
     slide?.cancel();
+    selected.removeAttribute('aria-current');
     selected = link;
-    nav.querySelector('[aria-current]')?.removeAttribute('aria-current');
-    selected.setAttribute('aria-current', selected === pageLink ? pageState : 'location');
+    selected.setAttribute('aria-current', 'location');
     placeDrop();
-    if (!from || reduced.matches) return;
+    if (reduced.matches) return;
     const start = from.left - nav.getBoundingClientRect().left;
     if (Math.abs(start - link.offsetLeft) >= 1) {
       slide = glide(start, from.width, link.offsetLeft, link.offsetWidth);
     }
   }
-  function syncNav() {
-    select(contact && location.hash === '#contact' ? contactLink : pageLink);
-  }
-  syncNav();
+  placeDrop();
   const sizes = new ResizeObserver(placeDrop);
   for (const link of links) sizes.observe(link, { box: 'border-box' });
-  window.addEventListener('hashchange', syncNav);
-  if (contact) {
-    // Contact is the final section. Use its visible area even when the URL still says #projects.
-    const observeContact = new IntersectionObserver(([entry]) => {
-      select(entry.intersectionRatio >= .3 ? contactLink : pageLink);
-    }, { threshold: .3 });
-    observeContact.observe(contact);
-  }
   window.addEventListener('pagehide', () => slide?.cancel());
+
+  const anchors = links.filter(link => link.pathname === location.pathname && link.hash);
+  if (anchors.length) {
+    const sections = anchors.map(link => document.getElementById(link.hash.slice(1)));
+    let settling;
+    function followScroll() {
+      const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const line = Math.min(innerHeight * .4, 320);
+      let i = sections.length - 1;
+      if (!bottom) {
+        while (i > 0 && sections[i].getBoundingClientRect().top > line) i--;
+      }
+      select(anchors[i]);
+    }
+    // A smooth jump can cross several sections. Glide straight to the requested tab.
+    function waitForScrollEnd() {
+      clearTimeout(settling);
+      settling = setTimeout(() => {
+        settling = null;
+        followScroll();
+      }, 150);
+    }
+    function followAnchor() {
+      const link = anchors.find(anchor => anchor.hash === location.hash);
+      if (link) select(link);
+      waitForScrollEnd();
+    }
+    nav.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (!anchors.includes(link) || event.defaultPrevented || event.button !== 0 ||
+          event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      select(link);
+      waitForScrollEnd();
+    });
+    window.addEventListener('hashchange', followAnchor);
+    window.addEventListener('scroll', () => {
+      if (settling) waitForScrollEnd();
+      else followScroll();
+    }, { passive: true });
+    window.addEventListener('resize', followScroll);
+    window.addEventListener('pageshow', followAnchor);
+    followAnchor();
+  }
 
   // Move the leading edge first. Vary the lag with distance so long jumps
   // stretch the drop without turning it into a strip across the whole bar.
@@ -200,14 +227,6 @@
     return drop.animate(frames, { duration: 680 + Math.min(140, distance * .55) });
   }
 
-  // Let links navigate natively, including the PDF in its own tab.
-  nav.addEventListener('click', event => {
-    const link = event.target.closest('a');
-    if (!link || link.target || link.pathname !== location.pathname || event.defaultPrevented ||
-        event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-    select(link);
-  });
-
   function illuminate(event) {
     const el = event.currentTarget;
     const rect = el.getBoundingClientRect();
@@ -217,20 +236,16 @@
   function sync() {
     observer.disconnect();
     syncCursor();
-    for (const el of controls) {
-      const index = el.classList.contains('work-index');
-      if (opaque.matches || (index && !mobile.matches)) {
-        el.removeEventListener('pointerdown', illuminate);
-        el.style.removeProperty('--lens');
-        lenses.delete(el);
-      } else {
-        observer.observe(el, { box: 'border-box' });
-        if (!index) el.addEventListener('pointerdown', illuminate, { passive: true });
-      }
+    if (opaque.matches) {
+      nav.removeEventListener('pointerdown', illuminate);
+      nav.style.removeProperty('--lens');
+      lenses.delete(nav);
+      defs.replaceChildren();
+    } else {
+      observer.observe(nav, { box: 'border-box' });
+      nav.addEventListener('pointerdown', illuminate, { passive: true });
     }
-    if (opaque.matches) defs.replaceChildren();
   }
   opaque.addEventListener('change', sync);
-  mobile.addEventListener('change', sync);
   sync();
 })();

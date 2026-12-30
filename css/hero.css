@@ -11,7 +11,27 @@
   padding-inline: var(--gutter);
 }
 .hero .page-head { padding-inline: 0; }
+.school {
+  grid-area: 2 / 1;
+  place-self: start;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 4.8em auto;
+  align-items: center;
+  font: 400 clamp(.8125rem, 1.12vw, 1.125rem)/1.35 'Times New Roman', serif;
+  color: var(--ink);
+}
+.school a { grid-row: 1 / 3; }
+.school img { width: 100%; filter: brightness(0); }
+@media (prefers-reduced-motion: no-preference) {
+  .school img { transition: transform .35s var(--ease); }
+  .school a:is(:hover, :focus-visible) img { transform: translateY(-2px) rotate(-9deg) scale(1.05); }
+  .school a:active img { transform: scale(.96); transition-duration: .1s; }
+}
+.school strong { margin-left: .3em; font-size: 2em; line-height: 1.15; }
+.school span:last-child { grid-column: 1 / -1; margin-left: 2.3em; }
 .stage {
+  grid-area: 2 / 1;
   --portrait: url('/assets/portrait.webp');
   --height: min(116%, 63vw, 970px);
   --top: clamp(1rem, 3svh, 2.25rem);
@@ -19,7 +39,14 @@
   overflow: hidden; overflow: clip;
 }
 .stage .label, .signature { position: absolute; z-index: 3; }
-.stage .label { top: 8%; left: 0; font-size: 1.125rem; }
+.stage .label {
+  left: calc(50% + max(19vw, 15rem));
+  top: calc(50% - 7.5vw);
+  transform: translate(-50%, calc(-50% + 1.15em));
+  text-align: center;
+  font-size: clamp(.875rem, 1.5vw, 1.125rem);
+  white-space: nowrap;
+}
 .signature { bottom: 6%; right: 2%; font: 400 clamp(2rem, 5vw, 5.5rem)/1.2 var(--script); color: var(--red); transform: rotate(-6deg); }
 .wordmark, .outline { position: absolute; inset: 0; display: grid; place-items: center; font: 600 17.6vw/1 Montserrat, sans-serif; letter-spacing: -.055em; white-space: nowrap; }
 .wordmark span, .outline span { translate: var(--text-x, 0px) var(--text-y, 0px); padding-right: .055em; animation: rise .8s .12s var(--ease) both; }
@@ -33,22 +60,22 @@
 }
 .hero-bottom { border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding-block: clamp(1.5rem, 3.5svh, 3rem); animation: rise .55s .45s var(--ease) both; }
 .hero-intro { font: 400 clamp(1.65rem, 2.65vw, 3rem)/1.16 var(--serif); text-wrap: balance; }
-.school { display: inline-flex; align-items: center; gap: .45em; min-height: 44px; margin-top: .1rem; color: var(--ink-soft); font-size: 1.0625rem; }
-.school img { width: 1.65em; filter: brightness(0); }
-.school:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
 .hero-links { flex: none; display: grid; gap: .25rem; min-width: min(100%, 16rem); }
 .social { display: flex; justify-content: space-between; gap: 1.25rem; padding-inline: .35rem; }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @media (max-aspect-ratio: 1/1) {
   .stage { --height: min(106%, 82vw); --top: max(2rem, 100% - var(--height)); }
+  .stage .label { left: calc(50% + 23vw); top: calc(50% - 14vw); }
   .signature { right: 1%; bottom: 7%; }
 }
 @media (max-width: 760px) {
-  .stage { --portrait: url('/assets/portrait-small.webp'); --height: min(110% - 3rem, 99vw); --top: max(3.2rem, 100% - var(--height)); min-height: 20rem; }
-  .stage .label { inset: .9rem 0 auto; text-align: center; font-size: .875rem; }
+  .hero { grid-template-rows: auto auto 1fr auto; }
+  .school { justify-self: center; margin-block: .5rem; font-size: clamp(.75rem, 3.6vw, 1rem); }
+  .stage { grid-row: 3; --portrait: url('/assets/portrait-small.webp'); --height: min(110% - 3rem, 99vw); --top: max(3.2rem, 100% - var(--height)); min-height: 20rem; }
+  .stage .label { left: calc(50% + 27vw); top: min(50% - 12vw, var(--top) + 17vw); font-size: .875rem; }
+  .stage .label span { display: block; }
   .signature { inset: auto 0 3%; text-align: center; font-size: clamp(2.25rem, 9.6vw, 3.25rem); color: white; text-shadow: 0 1px 4px #1515159c; }
   .wordmark, .outline { padding-top: 3rem; font-size: 18vw; }
   .hero-bottom { flex-direction: column; align-items: stretch; padding: 1.35rem 0 .7rem; gap: 1rem; }
   .hero-intro { font-size: clamp(1.7rem, 6.3vw, 2.2rem); }
-  .school { font-size: 1rem; }
 }

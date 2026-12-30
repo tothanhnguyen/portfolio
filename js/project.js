@@ -44,7 +44,8 @@
   const video = document.createElement('video');
   video.controls = true;
   video.playsInline = true;
-  video.setAttribute('aria-label', 'Silent screen tour. The same steps are described in Product preview.');
+  video.setAttribute('aria-label', 'Silent screen tour');
+  video.setAttribute('aria-describedby', 'tour-description');
   viewer.addEventListener('close', () => {
     if (video.isConnected) {
       video.pause();

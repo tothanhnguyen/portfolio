@@ -19,10 +19,11 @@
   <link rel="preload" as="image" href="/assets/portrait-small.webp" media="(max-width: 760px)" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-latin-600-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/ttf" href="/assets/fonts/rethena-demo.ttf" crossorigin>
-  <link rel="stylesheet" href="/css/base.css?v=7.2">
-  <link rel="stylesheet" href="/css/hero.css?v=7.4">
-  <link rel="stylesheet" href="/css/sections.css?v=7.4">
-  <link rel="stylesheet" href="/css/glass.css?v=7.4">
+  <link rel="stylesheet" href="/css/base.css?v=7.6">
+  <link rel="stylesheet" href="/css/hero.css?v=8.1">
+  <link rel="stylesheet" href="/css/sections.css?v=8.3">
+  <link rel="stylesheet" href="/css/about.css?v=8">
+  <link rel="stylesheet" href="/css/glass.css?v=8.2">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -30,14 +31,23 @@
     <div class="page-head">
       <a class="brand" href="/">T<em>’</em>NGUYEN</a>
       <nav class="site-nav" aria-label="Primary">
-        <a href="#projects" aria-current="true">Work</a>
-        <a href="/about/">About</a>
+        <a href="#projects" aria-current="location">Work</a>
+        <a href="#focus">Skills</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
         <a class="resume-link" href="/ttnguyen_resume.pdf" target="_blank" rel="noopener">Résumé</a>
       </nav>
     </div>
+    <div class="school">
+      <a href="https://www.uit.edu.vn/" target="_blank" rel="noopener">
+        <img src="/assets/uit-logo.png" width="116" height="94" alt="Visit UIT website (opens in a new tab)">
+      </a>
+      <strong>UIT</strong>
+      <span>University of Information Technology</span>
+      <span>Vietnam National University - Ho Chi Minh City</span>
+    </div>
     <div class="stage">
-      <p class="label" lang="ja">フルスタックエンジニア</p>
+      <p class="label" lang="ja"><span>フルスタック</span>エンジニア</p>
       <h1 class="wordmark" aria-label="Tô Thành Nguyên"><span>tnguyen</span></h1>
       <picture>
         <source media="(max-width: 760px)" srcset="/assets/portrait-small.webp">
@@ -47,13 +57,7 @@
       <span class="signature" lang="vi">Thành Nguyên</span>
     </div>
     <div class="hero-bottom">
-      <div>
-        <p class="hero-intro">I build web apps, backend services and AI agents.</p>
-        <a class="school" href="https://www.uit.edu.vn/" target="_blank" rel="noopener" title="University of Information Technology, VNU-HCM" aria-label="Software Engineering at UIT — University of Information Technology, VNU-HCM (opens in a new tab)">
-          <img src="/assets/uit-logo.png" width="116" height="94" alt="">
-          Software Engineering at UIT
-        </a>
-      </div>
+      <p class="hero-intro">I build web apps, backend services and AI agents.</p>
       <div class="hero-links">
         <a class="work-link" href="#projects">Selected work</a>
         <div class="social">
@@ -78,12 +82,12 @@
             <img src="/assets/projects/mowstudio-detail.webp" width="512" height="288" alt="" loading="lazy">
           </a>
           <a href="#work-laplace">
-            Laplace<span> AI Agent</span>
+            Laplace AI Agent
             <img src="/assets/projects/laplace-mark.webp" width="392" height="162" alt="" loading="lazy">
           </a>
           <a href="#work-chat">
-            Chat Server<span> Microservices</span>
-            <img src="/assets/projects/chat-server-detail.webp" width="528" height="297" alt="" loading="lazy">
+            Chat Server Microservices
+            <img src="/assets/projects/chat-server-detail.webp?v=8" width="528" height="297" alt="" loading="lazy">
           </a>
         </nav>
         <div class="work-reel">
@@ -93,6 +97,7 @@
                 <img src="/assets/projects/mowstudio.webp" srcset="/assets/projects/mowstudio-small.webp 720w, /assets/projects/mowstudio.webp 1440w" sizes="auto" width="1440" height="810" alt="" loading="lazy">
               </div>
               <h3>MowStudio</h3>
+              <span class="view-project">View project</span>
             </a>
             <p>Guests can book a studio and pay the deposit without signing up.</p>
             <div class="work-meta">Next.js · TypeScript · PostgreSQL <span>Solo project · Since Jul 2026</span></div>
@@ -107,6 +112,7 @@
                 </div>
               </div>
               <h3>Laplace AI Agent</h3>
+              <span class="view-project">View project</span>
             </a>
             <p>A Telegram assistant that turns class notices into reminders you can review and approve.</p>
             <div class="work-meta">Python · FastAPI · Docker <span>19/20 scenarios · 34.3% fewer tokens</span></div>
@@ -118,6 +124,7 @@
                 <img src="/assets/projects/chat-room.webp" srcset="/assets/projects/chat-room-small.webp 720w, /assets/projects/chat-room.webp 1710w" sizes="auto" width="1710" height="870" alt="" loading="lazy">
               </div>
               <h3>Chat Server Microservices</h3>
+              <span class="view-project">View project</span>
             </a>
             <p>Three classmates and I built a real-time chat app with 12 microservices.</p>
             <div class="work-meta">Java · Spring Boot · gRPC <span>UIT: DevOps&nbsp;10/10 · Java&nbsp;9.5/10 · Microservices&nbsp;9.5/10</span></div>
@@ -128,38 +135,102 @@
     </section>
 
     <section class="section expertise" id="focus">
-      <h2 data-reveal>Engineering Expertise</h2>
-      <ul id="stack" data-reveal-group>
-        <li data-reveal><h3><a href="/projects/mowstudio/">Web systems</a></h3><p>Booking flows, transaction safety and payment webhooks.</p><span class="stack">TypeScript · Next.js · React · PostgreSQL</span></li>
-        <li data-reveal><h3><a href="/projects/laplace/">AI agents</a></h3><p>Document retrieval, approval workflows and evaluation against real tasks.</p><span class="stack">Python · aiogram · FastAPI · SQLAlchemy</span></li>
-        <li data-reveal><h3><a href="/projects/chat-server/">Distributed services</a></h3><p>Shared API contracts, file storage and event-driven audit logs.</p><span class="stack">Java · Spring Boot · gRPC · RabbitMQ</span></li>
-        <li data-reveal><h3><a href="/projects/chat-server/#architecture">Delivery &amp; operations</a></h3><p>Automated builds, container deployment and service monitoring.</p><span class="stack">Docker · Kubernetes · Jenkins · Prometheus</span></li>
-      </ul>
+      <div class="section-head" data-reveal>
+        <h2>Skills</h2><span class="label">Technical &amp; social / 01 — 05</span>
+      </div>
+      <ol id="stack" data-reveal-group>
+        <li data-reveal>
+          <span class="skill-no" aria-hidden="true">01</span>
+          <div>
+            <h3>Web Development</h3>
+            <p class="stack">TypeScript · Next.js · React · PostgreSQL</p>
+          </div>
+          <a href="/projects/mowstudio/#contribution">MowStudio</a>
+        </li>
+        <li data-reveal>
+          <span class="skill-no" aria-hidden="true">02</span>
+          <div>
+            <h3>Backend &amp; Distributed Systems</h3>
+            <p class="stack">Java · Spring Boot · gRPC · RabbitMQ</p>
+          </div>
+          <a href="/projects/chat-server/#architecture">Chat Server</a>
+        </li>
+        <li data-reveal>
+          <span class="skill-no" aria-hidden="true">03</span>
+          <div>
+            <h3>AI Engineering</h3>
+            <p class="stack">Python · FastAPI · aiogram · SQLAlchemy</p>
+          </div>
+          <a href="/projects/laplace/#evaluation">Laplace evaluation</a>
+        </li>
+        <li data-reveal>
+          <span class="skill-no" aria-hidden="true">04</span>
+          <div>
+            <h3>Infrastructure &amp; DevOps</h3>
+            <p class="stack">Docker · Kubernetes · Jenkins · Prometheus</p>
+          </div>
+          <a href="/projects/chat-server/#evaluation">DevOps results</a>
+        </li>
+        <li data-reveal>
+          <span class="skill-no" aria-hidden="true">05</span>
+          <div>
+            <h3>Communication &amp; Teamwork</h3>
+            <p class="stack">Top 9 Student Leaders · UIT Student Association, 2026</p>
+          </div>
+          <p class="skill-story">At WebDev Studios and the LossLess Pioneering Arts Club, I work with people from both tech and the arts.</p>
+        </li>
+      </ol>
     </section>
-    <section class="section teaser" id="about" data-reveal>
-      <p class="kicker">About me</p>
-      <h2>I like the questions that come after “it works.”</h2>
-      <p class="lede">What if two people book the same room? What if the model skips a source? These are the cases I build and test for at UIT.</p>
-      <a class="text-link" href="/about/">More about me</a>
+    <section class="section about" id="about" aria-labelledby="about-name">
+      <header class="about-heading" data-reveal>
+        <p class="kicker">About me</p>
+        <h2 id="about-name" lang="vi"><span class="script-inline">Tô</span> Thành <span class="given-name">Nguyên</span></h2>
+      </header>
+      <img class="about-portrait" src="/assets/about-focus.webp?v=2" width="941" height="1672"
+           alt="Thành Nguyên framing his face with his hands" loading="lazy" data-reveal>
+      <p class="lede" data-reveal>I like the questions that come up when people actually use an app. What happens if two guests book the same studio at once? Outside class, I split my time between web development and the arts.</p>
+      <dl class="about-facts" data-reveal-group>
+        <div data-reveal>
+          <dt>Education</dt>
+          <dd><a href="https://www.uit.edu.vn/" target="_blank" rel="noopener">University of Information Technology</a>, VNU-HCM <span>Software Engineering · 2024 – Jun&nbsp;2028 (expected)</span></dd>
+        </div>
+        <div data-reveal>
+          <dt>Languages</dt>
+          <dd>Vietnamese (native) <span>Technical reading in English and Japanese</span></dd>
+        </div>
+        <div data-reveal>
+          <dt>Next step</dt>
+          <dd>A full-stack or backend internship</dd>
+        </div>
+      </dl>
     </section>
     <section class="section contact-section" id="contact">
       <h2 class="talk" data-reveal>Let’s <span class="script-inline">talk</span></h2>
       <div class="contact-wrap">
-        <a class="contact-primary" href="mailto:tothanhnguyen2006@gmail.com">tothanhnguyen2006@gmail.com</a>
+        <div class="email-line">
+          <a class="contact-primary" href="mailto:tothanhnguyen2006@gmail.com">tothanhnguyen2006@gmail.com</a>
+          <button class="copy-email" type="button" aria-label="Copy email" title="Copy email" hidden>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="8" y="8" width="13" height="13" rx="2"/>
+              <path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/>
+            </svg>
+          </button>
+          <span class="copy-status" role="status"></span>
+        </div>
         <div class="contact-secondary">
           <a href="https://github.com/tothanhnguyen" target="_blank" rel="noopener">GitHub</a>
           <a href="https://linkedin.com/in/tothanhnguyen26" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="tel:+84383993152">0383 993 152</a>
           <a class="resume-link" href="/ttnguyen_resume.pdf" target="_blank" rel="noopener">Résumé</a>
         </div>
       </div>
     </section>
   </main>
   <footer class="footer">
-    <span>© <span id="year">2026</span> Thành Nguyên</span>
+    <span class="brand">T<em>’</em>NGUYEN</span>
+    <span>© <span id="year">2026</span></span>
     <a href="#top">Back to top</a>
   </footer>
-  <script src="/js/effects.js?v=7.4" defer></script>
-  <script src="/js/glass.js?v=7.4" defer></script>
+  <script src="/js/effects.js?v=8.2" defer></script>
+  <script src="/js/glass.js?v=8.2" defer></script>
 </body>
 </html>

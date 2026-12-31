@@ -74,7 +74,15 @@
   .stage { grid-row: 3; --portrait: url('/assets/portrait-small.webp'); --height: min(110% - 3rem, 99vw); --top: max(3.2rem, 100% - var(--height)); min-height: 20rem; }
   .stage .label { left: calc(50% + 27vw); top: min(50% - 12vw, var(--top) + 17vw); font-size: .875rem; }
   .stage .label span { display: block; }
-  .signature { inset: auto 0 3%; text-align: center; font-size: clamp(2.25rem, 9.6vw, 3.25rem); color: white; text-shadow: 0 1px 4px #1515159c; }
+  .signature {
+    inset: auto 0 6% 5%;
+    text-align: center;
+    font-size: clamp(2rem, 9vw, 3.25rem);
+    color: white;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 1.5px #17191fba;
+    text-shadow: 0 1px 3px #101114;
+  }
   .wordmark, .outline { padding-top: 3rem; font-size: 18vw; }
   .hero-bottom { flex-direction: column; align-items: stretch; padding: 1.35rem 0 .7rem; gap: 1rem; }
   .hero-intro { font-size: clamp(1.7rem, 6.3vw, 2.2rem); }

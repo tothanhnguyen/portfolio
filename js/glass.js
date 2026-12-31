@@ -77,9 +77,13 @@
   function hideCursor() {
     cursor.style.visibility = 'hidden';
   }
+  function adaptCursor(event) {
+    const control = event.target.closest('a, button, video, .viewer-stage, .site-nav');
+    cursor.classList.toggle('over-control', !!control && !event.target.closest('.work-frame'));
+  }
   function moveCursor(event) {
     if (event.pointerType !== 'mouse') return hideCursor();
-    cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
+    cursor.style.translate = `${event.clientX}px ${event.clientY}px`;
     cursor.style.visibility = 'visible';
   }
   function syncCursor() {
@@ -87,6 +91,7 @@
     if (mouse.matches && !opaque.matches) {
       (document.querySelector('dialog[open]') || document.body).append(cursor);
       observer.observe(cursor, { box: 'border-box' });
+      window.addEventListener('pointerover', adaptCursor);
       window.addEventListener('pointermove', moveCursor, { passive: true });
       document.documentElement.addEventListener('pointerleave', hideCursor);
       window.addEventListener('blur', hideCursor);
@@ -94,6 +99,7 @@
       observer.unobserve(cursor);
       lenses.delete(cursor);
       cursor.remove();
+      window.removeEventListener('pointerover', adaptCursor);
       window.removeEventListener('pointermove', moveCursor);
       document.documentElement.removeEventListener('pointerleave', hideCursor);
       window.removeEventListener('blur', hideCursor);

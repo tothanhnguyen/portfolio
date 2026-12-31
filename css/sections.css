@@ -145,7 +145,8 @@
   font: .8125rem/1.6 var(--mono);
   color: var(--ink-soft);
 }
-.work-meta span { color: var(--red); }
+.work-meta span { color: var(--red); text-wrap: balance; }
+.expertise li a { text-wrap: pretty; }
 @media (hover: hover) and (pointer: fine) {
   .work-piece:not(:hover, :focus-visible) .work-frame { filter: grayscale(1); }
 }

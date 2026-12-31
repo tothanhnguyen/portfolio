@@ -18,8 +18,8 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/ttf" href="/assets/fonts/rethena-demo.ttf" crossorigin>
   <link rel="stylesheet" href="/css/base.css?v=7.6">
-  <link rel="stylesheet" href="/css/project.css?v=7.4">
-  <link rel="stylesheet" href="/css/glass.css?v=8.2">
+  <link rel="stylesheet" href="/css/project.css?v=9">
+  <link rel="stylesheet" href="/css/glass.css?v=9.1">
 </head>
 <body>
 
@@ -40,29 +40,32 @@
     <article class="case">
 
       <header class="case-head">
-        <a class="case-back" href="/#projects">Selected work</a>
-        <p class="case-num" data-reveal>01 / 2026 — Personal project</p>
-        <h1 class="case-title" data-reveal>MowStudio</h1>
-        <p class="case-premise" data-reveal>Book a room, pick a time and pay a deposit without signing up. Staff manage availability from a shared calendar.</p>
-        <div class="case-summary">
-          <p>When two guests pick the same slot, <strong>only one booking goes through</strong>. PostgreSQL checks the room again before reserving it.</p>
-          <div class="actions">
-            <a class="demo" href="/assets/projects/mowstudio-tour.mp4?v=8" aria-describedby="tour-description">Watch 18s tour</a>
-            <a href="https://github.com/tothanhnguyen/studio-booking-web" target="_blank" rel="noopener">GitHub</a>
-            <a href="#evaluation">Test results</a>
-          </div>
+        <div class="case-trail">
+          <a class="case-back" href="/#work-mowstudio">Selected work</a>
+          <span>Project 01 / 03</span>
         </div>
-        <dl class="case-meta" data-reveal>
-          <div><dt>Role</dt><dd>Solo · end-to-end</dd></div>
-          <div><dt>Period</dt><dd>Jul 2026 — Present</dd></div>
-          <div><dt>Stack</dt><dd>Next.js 16 · React 19 · TypeScript · PostgreSQL · Prisma</dd></div>
-          <div><dt>Shape</dt><dd>Modular monolith on Vercel (region sin1)</dd></div>
-        </dl>
+        <h1 class="case-title">MowStudio</h1>
+        <div class="case-summary">
+          <div>
+            <p class="case-premise">Guests can book a studio and pay a deposit without an account. Staff manage availability from a shared calendar.</p>
+            <div class="actions">
+              <a class="demo" href="/assets/projects/mowstudio-tour.mp4?v=9" data-captions="/assets/projects/mowstudio-tour.vtt" aria-describedby="tour-description">Watch 18s tour</a>
+              <a href="https://github.com/tothanhnguyen/studio-booking-web" target="_blank" rel="noopener">GitHub</a>
+              <a href="#evaluation">Test results</a>
+            </div>
+            <p class="tour-note" id="tour-description">Local demo · Simulated deposit, no payment taken.</p>
+          </div>
+          <dl class="case-brief">
+            <div><dt>My role</dt><dd>Solo developer since July 2026. I built the booking flow, payments and staff tools.</dd></div>
+            <div><dt>Decision</dt><dd>I lock the room and date in PostgreSQL before checking availability a final time.</dd></div>
+            <div><dt>Result</dt><dd>When two guests request the same slot, <strong>only one gets the hold.</strong></dd></div>
+          </dl>
+        </div>
       </header>
 
       <div class="case-layout">
-        <nav class="case-toc" aria-label="On this page">
-          <p>On this page</p>
+        <nav class="case-toc" id="contents" aria-label="MowStudio contents">
+          <a class="case-name" href="#main">MowStudio</a>
           <a href="#preview">Product preview</a>
           <a href="#problem">Problem</a>
           <a href="#contribution">My contribution</a>
@@ -72,29 +75,30 @@
         </nav>
         <div>
           <section class="screens" id="preview" aria-label="MowStudio booking walkthrough with demo data">
+            <p class="gallery-hint">Select any image to enlarge it.</p>
             <figure class="case-fig">
               <a href="/assets/projects/mowstudio-studios.webp">
                 <img src="/assets/projects/mowstudio-studios.webp" width="1280" height="960" alt="Room catalog with photos and rental prices for three types of studio">
               </a>
-              <figcaption id="tour-description">01 / In the local demo, a guest chooses Photo Studio at 16:30, holds the slot for ten minutes and reviews the 30% deposit. No payment is made.</figcaption>
+              <figcaption>Choose a room by studio type and hourly rate.</figcaption>
             </figure>
             <figure class="case-fig">
               <a href="/assets/projects/mowstudio-scheduler.webp">
                 <img src="/assets/projects/mowstudio-scheduler.webp" width="1280" height="720" loading="lazy" alt="Booking calendar showing available time slots and the rental price">
               </a>
-              <figcaption>02 / Choose a time and check the price.</figcaption>
+              <figcaption>Available times</figcaption>
             </figure>
             <figure class="case-fig">
               <a href="/assets/projects/mowstudio-deposit.webp">
                 <img src="/assets/projects/mowstudio-deposit.webp" width="780" height="1130" loading="lazy" alt="Demo checkout with the deposit, balance and hold countdown">
               </a>
-              <figcaption>03 / Review the 30% deposit before the hold expires.</figcaption>
+              <figcaption>30% deposit</figcaption>
             </figure>
             <figure class="case-fig">
               <a href="/assets/projects/mowstudio-admin-schedule.webp">
                 <img src="/assets/projects/mowstudio-admin-schedule.webp" width="1280" height="936" loading="lazy" alt="Staff schedule showing opening hours and unavailable slots">
               </a>
-              <figcaption>04 / Staff can block a slot or change opening hours.</figcaption>
+              <figcaption>Staff calendar</figcaption>
             </figure>
           </section>
       <section class="case-sec" id="problem">
@@ -115,10 +119,15 @@
       </section>
 
       <section class="case-sec" id="architecture">
-        <h2 data-reveal>Solution &amp; architecture</h2>
+        <h2>Booking architecture</h2>
+        <dl class="case-meta">
+          <div><dt>Application</dt><dd>Next.js 16 · React 19 · TypeScript</dd></div>
+          <div><dt>Data</dt><dd>PostgreSQL · Prisma</dd></div>
+          <div><dt>Deployment</dt><dd>Modular monolith on Vercel (Singapore, <code>sin1</code>)</dd></div>
+        </dl>
         <figure class="case-fig">
-          <a href="/assets/projects/mowstudio-architecture.svg">
-            <img src="/assets/projects/mowstudio-architecture.svg" width="1600" height="1080" loading="lazy"
+          <a href="/assets/projects/mowstudio-architecture.svg?v=9">
+            <img src="/assets/projects/mowstudio-architecture.svg?v=9" width="1600" height="1080" loading="lazy"
                  alt="The browser reaches Next.js through Vercel. The app uses PostgreSQL, Supabase Auth, SePay, Resend and Sentry.">
           </a>
           <figcaption>One Next.js app handles bookings and staff tools. The database makes the final decision on availability.</figcaption>
@@ -165,11 +174,8 @@
 
       <section class="case-sec" id="evaluation">
         <h2 data-reveal>Evaluation</h2>
-        <p data-reveal>The repository carries <strong>65 unit/component test files</strong> and
-          <strong>12 Playwright E2E specs</strong> (desktop + mobile Chromium). A documented
-          verification run in <strong>August 2026</strong> reported <strong>203 tests
-          passing</strong> and the Playwright suite at <strong>46 passed / 4 skipped</strong> —
-          numbers tied to that run, not to a file count.</p>
+        <p>The <a href="https://github.com/tothanhnguyen/studio-booking-web/blob/1d4b2a8926cbe1e7114afbb3aac87b35d1ccd694/docs/reports/mowstudio-project-overview.md">August 2026 verification report</a> records <strong>203 passing tests</strong>. In the separate Playwright run, 46 passed and 4 were skipped across desktop and mobile Chromium.</p>
+        <p>The <a href="https://github.com/tothanhnguyen/studio-booking-web/blob/1d4b2a8926cbe1e7114afbb3aac87b35d1ccd694/tests/integration/booking-concurrency.test.ts">booking concurrency tests</a> cover competing requests. The repository has 65 unit and component test files and 12 Playwright specs.</p>
         <p class="evidence-note" data-reveal>CI runs quality, integration (PostgreSQL 18 service),
           critical E2E, and build jobs on every push; production migration is gated behind
           an explicit confirmation env and separated from app boot.</p>
@@ -188,11 +194,11 @@
 
   <footer class="footer">
     <span>© <span id="year">2026</span> Thành Nguyên</span>
-    <a href="/#projects">Selected work</a>
+    <a href="/#work-mowstudio">Selected work</a>
   </footer>
 
   <script src="/js/effects.js?v=8.2" defer></script>
-  <script src="/js/project.js?v=8" defer></script>
-  <script src="/js/glass.js?v=8.2" defer></script>
+  <script src="/js/project.js?v=9" defer></script>
+  <script src="/js/glass.js?v=9" defer></script>
 </body>
 </html>

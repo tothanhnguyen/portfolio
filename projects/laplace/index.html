@@ -18,8 +18,8 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/ttf" href="/assets/fonts/rethena-demo.ttf" crossorigin>
   <link rel="stylesheet" href="/css/base.css?v=7.6">
-  <link rel="stylesheet" href="/css/project.css?v=7.4">
-  <link rel="stylesheet" href="/css/glass.css?v=8.2">
+  <link rel="stylesheet" href="/css/project.css?v=9">
+  <link rel="stylesheet" href="/css/glass.css?v=9.1">
 </head>
 <body>
 
@@ -40,29 +40,32 @@
     <article class="case">
 
       <header class="case-head">
-        <a class="case-back" href="/#projects">Selected work</a>
-        <p class="case-num" data-reveal>02 / 2026 — Solo academic project</p>
-        <h1 class="case-title" data-reveal>Laplace AI Agent</h1>
-        <p class="case-premise" data-reveal>Send a class notice to Telegram, check the deadline against the original text and approve a reminder in the same chat.</p>
-        <div class="case-summary">
-          <p>The agent passed <strong>19 of 20 scenarios</strong>, up from 18, using <strong>34.3% fewer tokens</strong> on the same tasks.</p>
-          <div class="actions">
-            <a class="demo" href="/assets/projects/laplace-tour.mp4?v=8" aria-describedby="tour-description">Watch 18s tour</a>
-            <a href="https://github.com/tothanhnguyen/Laplace-Demon--Ai-Agent" target="_blank" rel="noopener">GitHub</a>
-            <a href="#evaluation">See results</a>
-          </div>
+        <div class="case-trail">
+          <a class="case-back" href="/#work-laplace">Selected work</a>
+          <span>Project 02 / 03</span>
         </div>
-        <dl class="case-meta" data-reveal>
-          <div><dt>Role</dt><dd>Solo developer · design, implementation and evaluation</dd></div>
-          <div><dt>Course</dt><dd>UIT · SE121 · <span lang="vi">Đồ án 1</span> · Submitted Dec 2026</dd></div>
-          <div><dt>Stack</dt><dd>Python · aiogram · FastAPI · SQLAlchemy · SQLite · Docker</dd></div>
-          <div><dt>Interfaces</dt><dd>Telegram bot · web dashboard</dd></div>
-        </dl>
+        <h1 class="case-title">Laplace AI Agent</h1>
+        <div class="case-summary">
+          <div>
+            <p class="case-premise">Send a class notice to Telegram, check the deadline against the original text and approve a reminder in the same chat.</p>
+            <div class="actions">
+              <a class="demo" href="/assets/projects/laplace-tour.mp4?v=9" data-captions="/assets/projects/laplace-tour.vtt" aria-describedby="tour-description">Watch 18s tour</a>
+              <a href="https://github.com/tothanhnguyen/Laplace-Demon--Ai-Agent" target="_blank" rel="noopener">GitHub</a>
+              <a href="#evaluation">Benchmark</a>
+            </div>
+            <p class="tour-note" id="tour-description">Offline demo · 3 sample tasks, separate from the benchmark.</p>
+          </div>
+          <dl class="case-brief">
+            <div><dt>My role</dt><dd>I built and evaluated the bot and dashboard as a solo project for UIT’s SE121 course (<span lang="vi">Đồ&nbsp;án&nbsp;1</span>, Dec&nbsp;2026).</dd></div>
+            <div><dt>Decision</dt><dd>I sent the model instructions only for the tools each task needed.</dd></div>
+            <div><dt>Result</dt><dd>The agent passed <strong>19 of 20 scenarios</strong>, up from 18, using <strong>34.3% fewer tokens.</strong></dd></div>
+          </dl>
+        </div>
       </header>
 
       <div class="case-layout">
-        <nav class="case-toc" aria-label="On this page">
-          <p>On this page</p>
+        <nav class="case-toc" id="contents" aria-label="Laplace AI Agent contents">
+          <a class="case-name" href="#main">Laplace AI Agent</a>
           <a href="#preview">Product preview</a>
           <a href="#problem">Problem</a>
           <a href="#contribution">My contribution</a>
@@ -72,29 +75,30 @@
         </nav>
         <div>
           <section class="screens" id="preview" aria-label="Laplace dashboard walkthrough">
+            <p class="gallery-hint">Select any image to enlarge it.</p>
             <figure class="case-fig">
               <a href="/assets/projects/laplace.webp">
                 <img src="/assets/projects/laplace.webp" width="1078" height="688" alt="A question about a deadline, the document read and the verified source line">
               </a>
-              <figcaption id="tour-description">01 / In the offline evaluation viewer, I open a sample task, check the deadline against line 2 of the file and inspect the approval step for a reminder. The tour uses recorded test data, not a live AI session.</figcaption>
+              <figcaption>The dashboard traces the deadline back to line 2 of the original document.</figcaption>
             </figure>
             <figure class="case-fig">
               <a href="/assets/projects/laplace-search.webp">
                 <img src="/assets/projects/laplace-search.webp" width="1078" height="799" loading="lazy" alt="Web search trace with two fetch_page calls and two verified citations">
               </a>
-              <figcaption>02 / Check which pages the agent actually opened.</figcaption>
+              <figcaption>Source checks</figcaption>
             </figure>
             <figure class="case-fig">
               <a href="/assets/projects/laplace-approval.webp">
                 <img src="/assets/projects/laplace-approval.webp" width="1078" height="381" loading="lazy" alt="The create_reminder operation pauses for confirmation before it runs">
               </a>
-              <figcaption>03 / Wait for approval before saving a reminder.</figcaption>
+              <figcaption>Approval step</figcaption>
             </figure>
             <figure class="case-fig">
               <a href="/assets/projects/laplace-evaluation.webp">
                 <img src="/assets/projects/laplace-evaluation.webp" width="1078" height="377" loading="lazy" alt="Evaluation settings with standard scenarios and a token comparison mode">
               </a>
-              <figcaption>04 / Choose a test suite or compare token use.</figcaption>
+              <figcaption>Test settings</figcaption>
             </figure>
           </section>
       <section class="case-sec" id="problem">
@@ -108,7 +112,12 @@
       </section>
 
       <section class="case-sec" id="architecture">
-        <h2 data-reveal>Solution &amp; architecture</h2>
+        <h2>Agent architecture</h2>
+        <dl class="case-meta">
+          <div><dt>Bot</dt><dd>Python · aiogram · Telegram</dd></div>
+          <div><dt>Dashboard</dt><dd>FastAPI · SQLAlchemy · SQLite</dd></div>
+          <div><dt>Deployment</dt><dd>Docker on Azure</dd></div>
+        </dl>
         <p data-reveal>I separated <strong>reading a source</strong> from <strong>changing a schedule</strong>. The model can propose a reminder, but only the person who requested it can approve the change in Telegram.</p>
         <figure class="case-fig">
           <a href="/assets/projects/laplace-architecture.svg">
@@ -141,8 +150,16 @@
 
       <section class="case-sec" id="evaluation">
         <h2 data-reveal>Evaluation</h2>
-        <p data-reveal>On October 25 and 27, 2026, I ran the same 20 scenarios with the same model and search service. Sending instructions only for relevant tools raised the pass count from 18 to <strong>19</strong> and cut token use from 142,602 to <strong>93,688</strong>. I tested the deployment on Azure on December 25–26 for the December course submission.</p>
+        <p>On October 25 and 27, 2026, I ran the same 20 scenarios with the same model and search service. The <a href="https://github.com/tothanhnguyen/Laplace-Demon--Ai-Agent/blob/10531299855d8142dc5f7c56ae1967ecb14298f0/laplace/evals/benchmark.py">benchmark code</a> is public. These results come from my October runs, not the three examples in the video.</p>
+        <table class="benchmark">
+          <thead><tr><th scope="col">Tool instructions</th><th scope="col">Passed</th><th scope="col">Tokens</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">All tools</th><td>18/20</td><td>142,602</td></tr>
+            <tr><th scope="row">Relevant tools only</th><td>19/20</td><td>93,688</td></tr>
+          </tbody>
+        </table>
         <p data-reveal>Two web searches accounted for nearly 60% of the savings. The one regression was a failed document read: the agent answered instead of retrying, so it missed the deadline.</p>
+        <p class="evidence-note">I tested the Azure deployment on December 25–26 before submitting the course project.</p>
       </section>
 
         </div>
@@ -158,11 +175,11 @@
 
   <footer class="footer">
     <span>© <span id="year">2026</span> Thành Nguyên</span>
-    <a href="/#projects">Selected work</a>
+    <a href="/#work-laplace">Selected work</a>
   </footer>
 
   <script src="/js/effects.js?v=8.2" defer></script>
-  <script src="/js/project.js?v=8" defer></script>
-  <script src="/js/glass.js?v=8.2" defer></script>
+  <script src="/js/project.js?v=9" defer></script>
+  <script src="/js/glass.js?v=9" defer></script>
 </body>
 </html>

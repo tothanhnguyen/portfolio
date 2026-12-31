@@ -1,96 +1,132 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Chat Server architecture overview">
-  <title>Chat Server Microservices — architecture overview</title>
-  <desc>Simplified from the project README: desktop client through a dual-mode JWT gateway, twelve microservices over gRPC, RabbitMQ events, MySQL per service, MinIO and Keycloak.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Chat Server microservices architecture</title>
+  <desc id="desc">The desktop client connects through Spring Cloud Gateway, which checks Keycloak or legacy tokens. Internal calls use gRPC rather than joining data across MySQL schemas. Messaging owns WebSocket sessions and the file service stores uploads in MinIO. The RabbitMQ topic exchange routes audit events to log-service. Promtail ships the logs to Loki.</desc>
   <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#101010"/>
+    <pattern id="grid" width="70" height="70" patternUnits="userSpaceOnUse">
+      <path d="M0 35.5H70M35.5 0V70" stroke="#101114" stroke-opacity=".06"/>
+      <path d="M32 35.5H39M35.5 32V39" stroke="#101114" stroke-opacity=".22"/>
+    </pattern>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="15" refY="8" orient="auto">
+      <path d="M0 1L15 8L0 15Z" fill="#101114"/>
     </marker>
-    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#a33122"/>
+    <marker id="event" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="15" refY="8" orient="auto">
+      <path d="M0 1L15 8L0 15Z" fill="#741e15"/>
     </marker>
+    <style>
+      text { font: 24px 'Helvetica Neue', Helvetica, sans-serif; fill: #30343a; }
+      .title, .heading, .name { font-family: Georgia, 'Times New Roman', serif; font-weight: bold; fill: #101114; }
+      .title { font-size: 54px; letter-spacing: -1.5px; }
+      .heading { font-size: 33px; }
+      .name { font-size: 27px; }
+      .code, .edge { font: 21px 'IBM Plex Mono', Menlo, Consolas, monospace; }
+      .edge { text-anchor: middle; font-weight: bold; fill: #101114; }
+      .node { fill: #fafafa; stroke: #101114; stroke-width: 2; }
+      .band { fill: #741e15; }
+      .band-text { fill: #fff; }
+      .rule { stroke: #101114; stroke-width: 2; }
+      .divider { stroke: #9b9da1; stroke-width: 1.5; }
+      .flow, .events { fill: none; stroke: #101114; stroke-width: 3; marker-end: url(#arrow); }
+      .events { stroke: #741e15; stroke-dasharray: 10 7; marker-end: url(#event); }
+      .accent { fill: #741e15; }
+    </style>
   </defs>
 
-  <rect width="1600" height="1000" fill="#e6e5e1"/>
+  <rect width="1600" height="1000" fill="#f1f1f1"/>
+  <rect width="1600" height="1000" fill="url(#grid)"/>
+  <text class="title" x="56" y="82">Chat Server</text>
+  <text class="code accent" x="432" y="78">12 microservices · 15 Maven modules</text>
+  <g aria-hidden="true">
+    <path class="flow" d="M960 66h66"/>
+    <text x="1044" y="74">Request or data</text>
+    <path class="events" d="M1264 66h66"/>
+    <text x="1348" y="74">Async events</text>
+  </g>
+  <path class="rule" d="M56 112H1544"/>
 
-  <style>
-    .t  { font: 600 30px Georgia, "Times New Roman", serif; fill: #101010; }
-    .s  { font: italic 21px Georgia, "Times New Roman", serif; fill: #3a3a3a; }
-    .l  { font: 21px Georgia, "Times New Roman", serif; fill: #3a3a3a; }
-    .b  { fill: #f4f3ef; stroke: #101010; stroke-width: 2; }
-    .w  { fill: #f4f3ef; stroke: #a33122; stroke-width: 2; }
-  </style>
+  <g>
+    <rect class="node" x="56" y="152" width="344" height="152"/>
+    <text class="heading" x="84" y="202">Desktop client</text>
+    <text x="84" y="244">Java Swing and FlatLaf</text>
+    <text x="84" y="276">Three-column chat UI</text>
+  </g>
+  <path class="flow" d="M400 228H576"/>
+  <text class="edge" x="490" y="210">REST</text>
+  <text class="edge" x="490" y="266">WebSocket</text>
+  <g>
+    <rect class="node" x="580" y="152" width="460" height="152"/>
+    <text class="heading" x="608" y="202">API gateway</text>
+    <text class="code" x="1012" y="202" text-anchor="end">:8080</text>
+    <text x="608" y="244">Spring Cloud Gateway</text>
+    <text x="608" y="276">RS256 first, legacy HS256 fallback</text>
+  </g>
+  <path class="flow" d="M1204 228H1044"/>
+  <text class="edge" x="1122" y="210">JWKS</text>
+  <g>
+    <rect class="node" x="1204" y="152" width="340" height="152"/>
+    <text class="heading" x="1232" y="202">Keycloak 24</text>
+    <text x="1232" y="244">OpenID Connect</text>
+    <text x="1232" y="276">RS256 public keys</text>
+  </g>
+  <path class="flow" d="M810 304V388"/>
+  <text class="code" x="832" y="356">X-User-Id</text>
 
-  <!-- row 1: client → gateway ← keycloak -->
-  <rect class="b" x="80" y="110" width="340" height="140"/>
-  <text class="t" x="110" y="165">Desktop Client</text>
-  <text class="s" x="110" y="205">Java Swing + FlatLaf</text>
+  <g>
+    <rect class="node" x="56" y="392" width="1488" height="286"/>
+    <rect class="band" x="56" y="392" width="1488" height="80"/>
+    <text class="heading band-text" x="84" y="443">Application services</text>
+    <text class="band-text" x="1516" y="442" text-anchor="end">Java 17 · Spring Boot 3</text>
 
-  <rect class="b" x="620" y="110" width="420" height="140"/>
-  <text class="t" x="650" y="158">API Gateway — :8080</text>
-  <text class="l" x="650" y="192">Spring Cloud Gateway · JwtAuthFilter</text>
-  <text class="l" x="650" y="222">Keycloak RS256 first · HS256 fallback</text>
+    <path class="divider" d="M336 500V592M632 500V592M912 500V592M1256 500V592"/>
+    <text class="name" x="84" y="523">Accounts</text>
+    <text x="84" y="560">Auth and JWTs</text>
+    <text x="84" y="591">Profiles and friends</text>
+    <text class="name" x="364" y="523">Messaging</text>
+    <text x="364" y="560">WebSocket /ws/chat</text>
+    <text x="364" y="591">Notifications</text>
+    <text class="name" x="660" y="523">Presence</text>
+    <text x="660" y="560">Online, idle, away</text>
+    <text x="660" y="591">DND and invisible</text>
+    <text class="name" x="940" y="523">Servers and channels</text>
+    <text x="940" y="560">Invites and roles</text>
+    <text x="940" y="591">Permission bitmask</text>
+    <text class="name" x="1284" y="523">File service</text>
+    <text x="1284" y="560">MinIO · 10 MB cap</text>
+    <text x="1284" y="591">Image thumbnails</text>
 
-  <rect class="b" x="1240" y="110" width="280" height="140"/>
-  <text class="t" x="1268" y="165">Keycloak 24</text>
-  <text class="s" x="1268" y="205">OIDC · RS256 via JWKS</text>
+    <path class="divider" d="M84 616H1516"/>
+    <text x="84" y="656">Internal gRPC calls use shared Protobuf contracts.</text>
+    <text x="1516" y="656" text-anchor="end">Service-owned MySQL 8 schemas. No cross-database joins.</text>
+  </g>
 
-  <line x1="420" y1="180" x2="612" y2="180" stroke="#101010" stroke-width="2" marker-end="url(#a)"/>
-  <text class="l" x="430" y="162">REST · WebSocket</text>
+  <path class="events" d="M328 678V758"/>
+  <text class="code accent" x="350" y="728">Publish</text>
+  <g>
+    <rect class="node" x="56" y="762" width="544" height="132"/>
+    <text class="heading" x="84" y="813">RabbitMQ</text>
+    <text class="code" x="572" y="812" text-anchor="end">chat.exchange</text>
+    <text class="code" x="84" y="860">presence.status · notification.*</text>
+  </g>
+  <path class="events" d="M600 828H804"/>
+  <text class="edge accent" x="704" y="810">log.*</text>
+  <g>
+    <rect class="node" x="808" y="762" width="352" height="132"/>
+    <text class="heading" x="836" y="813">log-service</text>
+    <text x="836" y="860">Audit event consumer</text>
+  </g>
+  <path class="events" d="M1160 828H1340"/>
+  <text class="edge accent" x="1252" y="810">Promtail</text>
+  <g>
+    <rect class="node" x="1344" y="762" width="200" height="132"/>
+    <text class="heading" x="1372" y="813">Loki</text>
+    <text x="1372" y="860">Log storage</text>
+  </g>
 
-  <line x1="1240" y1="180" x2="1048" y2="180" stroke="#101010" stroke-width="2" marker-end="url(#a)"/>
-  <text class="l" x="1080" y="162">tokens</text>
-
-  <!-- gateway → services -->
-  <line x1="830" y1="250" x2="830" y2="372" stroke="#101010" stroke-width="2" marker-end="url(#a)"/>
-  <text class="l" x="852" y="345">gRPC — synchronous, internal (grpc-contracts/*.proto)</text>
-
-  <!-- services band: database-per-service -->
-  <rect class="b" x="80" y="380" width="1440" height="290"/>
-  <text class="t" x="110" y="428">12 business microservices</text>
-  <text class="s" x="470" y="428">database-per-service — MySQL 8, no cross-database joins</text>
-
-  <rect class="b" x="110" y="460" width="240" height="150"/>
-  <text class="t" x="134" y="512">auth</text>
-  <text class="l" x="134" y="548">JWT · refresh tokens</text>
-  <text class="l" x="134" y="576">BCrypt</text>
-
-  <rect class="b" x="400" y="460" width="240" height="150"/>
-  <text class="t" x="424" y="512">messaging</text>
-  <text class="l" x="424" y="548">WebSocket · /ws/chat</text>
-  <text class="l" x="424" y="576">reactions · pins</text>
-
-  <rect class="b" x="690" y="460" width="240" height="150"/>
-  <text class="t" x="714" y="512">presence</text>
-  <text class="l" x="714" y="548">online · idle · dnd</text>
-  <text class="l" x="714" y="576">invisible</text>
-
-  <rect class="b" x="980" y="460" width="240" height="150"/>
-  <text class="t" x="1004" y="512">servers · channels</text>
-  <text class="l" x="1004" y="548">invites · RBAC</text>
-  <text class="l" x="1004" y="576">permission bitmask</text>
-
-  <rect class="b" x="1270" y="460" width="220" height="150"/>
-  <text class="t" x="1294" y="512">file</text>
-  <text class="l" x="1294" y="548">MinIO (S3)</text>
-  <text class="l" x="1294" y="576">thumbnails</text>
-
-  <text class="s" x="110" y="650">+ 7 more services (user-profile, friend, notification, role, log …) · 15 Maven modules</text>
-
-  <!-- events -->
-  <line x1="520" y1="670" x2="520" y2="742" stroke="#a33122" stroke-width="2" marker-end="url(#r)"/>
-  <text class="l" x="540" y="715">publish</text>
-
-  <rect class="w" x="80" y="750" width="880" height="140"/>
-  <text class="t" x="110" y="805">RabbitMQ — Topic Exchange</text>
-  <text class="l" x="110" y="845">chat.exchange · presence.status · notification.* · log.* — asynchronous</text>
-
-  <line x1="960" y1="820" x2="1232" y2="820" stroke="#a33122" stroke-width="2" marker-end="url(#r)"/>
-  <text class="l" x="1030" y="800">consume</text>
-
-  <rect class="w" x="1240" y="750" width="280" height="140"/>
-  <text class="t" x="1268" y="805">log-service → Loki</text>
-  <text class="s" x="1268" y="845">audit trail via Promtail</text>
-
-  <!-- devops strip -->
-  <text class="l" x="800" y="955" text-anchor="middle">Docker · Kubernetes (Kustomize) · Jenkins · SonarQube · Prometheus · Grafana</text>
+  <path class="rule" d="M56 930H1544"/>
+  <text class="name" x="56" y="976">Jenkins</text>
+  <text x="184" y="976">Docker Compose</text>
+  <path class="divider" d="M432 946v40M978 946v40"/>
+  <text class="name" x="472" y="976">Kubernetes</text>
+  <text x="656" y="976">Kustomize overlays</text>
+  <text class="name" x="1018" y="976">Monitoring</text>
+  <text x="1200" y="976">Prometheus · Grafana</text>
 </svg>

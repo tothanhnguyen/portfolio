@@ -18,8 +18,8 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/ttf" href="/assets/fonts/rethena-demo.ttf" crossorigin>
   <link rel="stylesheet" href="/css/base.css?v=7.6">
-  <link rel="stylesheet" href="/css/project.css?v=7.4">
-  <link rel="stylesheet" href="/css/glass.css?v=8.2">
+  <link rel="stylesheet" href="/css/project.css?v=9">
+  <link rel="stylesheet" href="/css/glass.css?v=9.1">
 </head>
 <body>
 
@@ -40,72 +40,66 @@
     <article class="case">
 
       <header class="case-head">
-        <a class="case-back" href="/#projects">Selected work</a>
-        <p class="case-num" data-reveal>03 / 2026 — 4-member academic team</p>
-        <h1 class="case-title" data-reveal>Chat Server Microservices</h1>
-        <p class="case-premise" data-reveal>A desktop app for group chats, direct messages and file sharing. I built the file service, shared API contracts and audit pipeline.</p>
-        <div class="case-summary">
-          <p><strong>12 microservices</strong> across 15 Maven modules. UIT grades: <strong>10/10 in DevOps</strong> and 9.5/10 in both Java and Microservices.</p>
-          <div class="actions">
-            <a class="demo" href="/assets/projects/chat-server-tour.mp4?v=8" aria-describedby="tour-description">Watch 18s tour</a>
-            <a href="https://github.com/Ncyntrq/ChatServerMicroservices" target="_blank" rel="noopener">GitHub</a>
-            <a href="#contribution">My role</a>
-          </div>
+        <div class="case-trail">
+          <a class="case-back" href="/#work-chat">Selected work</a>
+          <span>Project 03 / 03</span>
         </div>
-        <dl class="case-meta" data-reveal>
-          <div><dt>Role</dt><dd>Shared contracts · file service · audit pipeline · UI/UX</dd></div>
-          <div><dt>Period</dt><dd>Jan — Jun 2026</dd></div>
-          <div><dt>Stack</dt><dd>Java 17 · Spring Boot 3 · Spring Cloud Gateway · gRPC · RabbitMQ · MySQL · MinIO · Keycloak</dd></div>
-          <div><dt>Shape</dt><dd>12 microservices · 15 Maven modules · Swing desktop client</dd></div>
-        </dl>
+        <h1 class="case-title">Chat Server Microservices</h1>
+        <div class="case-summary">
+          <div>
+            <p class="case-premise">A desktop chat app with channels, direct messages and file sharing. Four of us built it at UIT from January to June 2026.</p>
+            <div class="actions">
+              <a class="demo" href="/assets/projects/chat-server-tour.mp4?v=9" data-captions="/assets/projects/chat-server-tour.vtt" aria-describedby="tour-description">Watch 18s tour</a>
+              <a href="https://github.com/Ncyntrq/ChatServerMicroservices" target="_blank" rel="noopener">GitHub</a>
+              <a href="#deployment">CI/CD</a>
+            </div>
+            <p class="tour-note" id="tour-description">Offline demo · Sample messages and attachments.</p>
+          </div>
+          <dl class="case-brief">
+            <div><dt>My role</dt><dd>I built the file service, shared gRPC contracts and audit pipeline, and worked on the desktop UI.</dd></div>
+            <div><dt>Decision</dt><dd>I routed audit events through RabbitMQ so messages don’t wait for the log store.</dd></div>
+            <div><dt>Grades</dt><dd>Our team earned <strong>10/10 in DevOps</strong> and <strong>9.5/10</strong> in both Java and Microservices.</dd></div>
+          </dl>
+        </div>
       </header>
 
       <div class="case-layout">
-        <nav class="case-toc" aria-label="On this page">
-          <p>On this page</p>
+        <nav class="case-toc" id="contents" aria-label="Chat Server contents">
+          <a class="case-name" href="#main">Chat Server</a>
           <a href="#preview">Product preview</a>
           <a href="#problem">Problem</a>
           <a href="#contribution">My contribution</a>
           <a href="#architecture">Architecture</a>
+          <a href="#deployment">CI/CD &amp; deployment</a>
           <a href="#trade-offs">Trade-offs</a>
           <a href="#evaluation">Evaluation</a>
         </nav>
         <div>
-          <section class="screens" id="preview" aria-label="Chat Server client and development workflow">
+          <section class="screens" id="preview" aria-label="Chat Server desktop client">
+            <p class="gallery-hint">Select any image to enlarge it.</p>
             <figure class="case-fig">
               <a href="/assets/projects/chat-room.webp">
                 <img src="/assets/projects/chat-room.webp" width="1710" height="870" alt="A channel list, sample group conversation with a PDF attachment and the shared files panel">
               </a>
-              <figcaption id="tour-description">01 / In this offline Swing preview, I open the member and file panels, select Reply on Linh’s question and draft a response. The conversation and files are sample data.</figcaption>
+              <figcaption>Shared files sit next to the conversation, so you can find the PDF without scrolling through the chat.</figcaption>
             </figure>
             <figure class="case-fig">
               <a href="/assets/projects/chat-server.webp">
                 <img src="/assets/projects/chat-server.webp" width="1116" height="742" loading="lazy" alt="Dark sign-in window with QR code and password options">
               </a>
-              <figcaption>02 / The sign-in screen from our course presentation.</figcaption>
+              <figcaption>Desktop sign-in</figcaption>
             </figure>
             <figure class="case-fig">
               <a href="/assets/projects/chat-reply.webp">
                 <img src="/assets/projects/chat-reply.webp" width="1320" height="1030" loading="lazy" alt="A reply draft quoting an earlier question about file uploads">
               </a>
-              <figcaption>03 / Reply to a specific message without losing the thread.</figcaption>
-            </figure>
-            <figure class="case-fig">
-              <a href="/assets/projects/chat-ci-runs.webp">
-                <img src="/assets/projects/chat-ci-runs.webp" width="1680" height="948" loading="lazy" alt="GitHub Actions checks on pull requests for the team project">
-              </a>
-              <figcaption>04 / Automated checks on our pull requests.</figcaption>
+              <figcaption>Reply draft</figcaption>
             </figure>
           </section>
       <section class="case-sec" id="problem">
         <h2 data-reveal>Problem</h2>
-        <p data-reveal>A Discord-inspired platform: community servers and channels, direct
-          messages and friends, presence, file sharing, and per-server RBAC — built as a
-          microservices system where each service owns its database and nothing may cross
-          a database boundary.</p>
-        <p data-reveal>The difficulty is coordination: twelve independently-owned schemas that
-          still have to behave like one product, over both synchronous calls and
-          asynchronous events, while authentication migrates underneath them.</p>
+        <p data-reveal>A chat message can reference a user, a channel and a file. Those records belong to different services, so a single database query can’t assemble the conversation.</p>
+        <p data-reveal>We had to decide which information the client needed immediately and which work could happen later, without slowing down the conversation.</p>
       </section>
 
       <section class="case-sec" id="contribution">
@@ -115,11 +109,17 @@
       </section>
 
       <section class="case-sec" id="architecture">
-        <h2 data-reveal>Solution &amp; architecture</h2>
+        <h2>Service architecture</h2>
+        <p>The system has 12 services, including the gateway and logging service, and a Swing desktop client. We split the Java code across 15 Maven modules.</p>
+        <dl class="case-meta">
+          <div><dt>Services</dt><dd>Java 17 · Spring Boot 3 · Spring Cloud Gateway · Keycloak</dd></div>
+          <div><dt>Messaging</dt><dd>gRPC · RabbitMQ · WebSocket</dd></div>
+          <div><dt>Storage</dt><dd>MySQL · MinIO</dd></div>
+        </dl>
         <figure class="case-fig">
-          <a href="/assets/projects/chat-architecture.svg">
-            <img src="/assets/projects/chat-architecture.svg" width="1600" height="1000" loading="lazy"
-                 alt="Desktop client through the gateway to 12 services communicating over gRPC. Each service owns its MySQL schema. RabbitMQ delivers audit events to the logging service and Loki.">
+          <a href="/assets/projects/chat-architecture.svg?v=9">
+            <img src="/assets/projects/chat-architecture.svg?v=9" width="1600" height="1000" loading="lazy"
+                 alt="The desktop client connects through a gateway. Services communicate over gRPC and own separate data. RabbitMQ delivers audit events to the logging service and Loki.">
           </a>
           <figcaption>Live messages use WebSocket. Audit events travel separately through RabbitMQ, so sending a message doesn’t have to wait for Loki.</figcaption>
         </figure>
@@ -129,8 +129,7 @@
           <code>X-User-Id</code>. Internally, services communicate over gRPC with contracts
           in the shared <code>grpc-contracts</code> module; asynchronous events
           (presence, notifications, logs) flow through a RabbitMQ topic exchange; WebSocket
-          chat sessions are owned by messaging-service. Each service keeps its own MySQL
-          schema.</p>
+          chat sessions are owned by messaging-service. Services that use MySQL keep their own schemas.</p>
         <ul class="case-points">
           <li data-reveal><b>Contracts before services.</b> The shared modules — DTOs, enums,
             exceptions, and the Protocol Buffers contracts with generated gRPC stubs — were
@@ -140,10 +139,21 @@
           <li data-reveal><b>Audit logging is event-driven:</b> sensitive actions are published to
             the exchange and aggregated centrally into Loki/Promtail — services stay
             decoupled from the log store.</li>
-          <li data-reveal><b>Observability is part of the deliverable:</b> Prometheus, Grafana,
-            Spring Boot Actuator with Micrometer tracing, deployed via Kubernetes
-            (Kustomize) and Jenkins.</li>
+          <li data-reveal><b>Observability.</b> We used Spring Boot Actuator, Micrometer tracing, Prometheus and Grafana to monitor the services.</li>
         </ul>
+      </section>
+
+      <section class="case-sec" id="deployment">
+        <h2>CI/CD &amp; deployment</h2>
+        <p>For each pull request to <code>main</code>, <a href="https://github.com/Ncyntrq/ChatServerMicroservices/blob/d9aa0cf5d9c4de70a16d36708a027f9d45c71792/.github/workflows/ci-cd.yml">GitHub Actions</a> runs Maven’s <code>clean verify</code> with Java 17. A green check tells us the build passed. It doesn’t tell us which version is running.</p>
+        <figure class="case-fig">
+          <a href="/assets/projects/chat-ci-runs.webp">
+            <img src="/assets/projects/chat-ci-runs.webp" width="1680" height="948" loading="lazy" alt="Passing GitHub Actions checks for pull requests 17, 18 and 19">
+          </a>
+          <figcaption>Three pull requests I opened for the chat server, with their build results.</figcaption>
+        </figure>
+        <p>Our <a href="https://github.com/Ncyntrq/ChatServerMicroservices/blob/d9aa0cf5d9c4de70a16d36708a027f9d45c71792/Jenkinsfile">Jenkins pipeline</a> builds and pushes Docker images in batches of four, then deploys them with Docker Compose. It checks every running image tag against the build and waits for each service to become healthy. A stale tag fails the deployment.</p>
+        <p class="evidence-note">The repository also includes separate <a href="https://github.com/Ncyntrq/ChatServerMicroservices/tree/d9aa0cf5d9c4de70a16d36708a027f9d45c71792/k8s/overlays">Kustomize overlays</a> for development and production Kubernetes environments.</p>
       </section>
 
       <section class="case-sec" id="trade-offs">
@@ -181,11 +191,11 @@
 
   <footer class="footer">
     <span>© <span id="year">2026</span> Thành Nguyên</span>
-    <a href="/#projects">Selected work</a>
+    <a href="/#work-chat">Selected work</a>
   </footer>
 
   <script src="/js/effects.js?v=8.2" defer></script>
-  <script src="/js/project.js?v=8" defer></script>
-  <script src="/js/glass.js?v=8.2" defer></script>
+  <script src="/js/project.js?v=9" defer></script>
+  <script src="/js/glass.js?v=9" defer></script>
 </body>
 </html>

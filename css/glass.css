@@ -68,6 +68,9 @@
   pointer-events: none;
   width: 38px;
   height: 38px;
+  transform: translate(-50%, -50%);
+  transform-origin: 0 0;
+  transition: scale .18s var(--ease), opacity .18s;
   border-radius: 50%;
   background:
     radial-gradient(ellipse 33% 18% at 32% 13%, #ffffffe0, transparent),
@@ -82,6 +85,13 @@
   }
 }
 
+.glass-cursor.over-control {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: transparent;
+  scale: .48;
+  opacity: .6;
+}
 :is(.social a, .work-source, .actions a:not(:first-child), .contact-secondary a,
     .case-back, .case-nav a, .footer a, .viewer button) {
   display: inline-flex;
@@ -180,7 +190,7 @@ html { scroll-padding-top: calc(var(--nav-height) + 1.75rem); }
   position: fixed;
   z-index: 100;
   top: 1rem;
-  right: var(--gutter);
+  right: var(--nav-inset, var(--gutter));
   background: #ffffff0d;
   flex-wrap: nowrap;
   padding: 5px;

@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.200 line:77%
+Offline mock: 3/3 passed.
+Separate benchmark: 19/20.
+
+00:00:03.200 --> 00:00:06.400
+Check the deadline in task #3’s answer.
+
+00:00:06.400 --> 00:00:08.400
+Open the read_document trace.
+
+00:00:08.400 --> 00:00:11.600
+Line 2 confirms 20 Nov 2026.
+
+00:00:11.600 --> 00:00:15.600
+Trace task #1’s reminder approval.
+
+00:00:15.600 --> 00:00:18.000
+Mock status: pending. Nothing was sent.
